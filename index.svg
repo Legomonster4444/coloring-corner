@@ -247,13 +247,187 @@
             allowfullscreen="allowfullscreen">
           </iframe>
 
-        </section>
+        
+</section>
+
+<script type="text/javascript">
+<![CDATA[
+
+  const gameLibrary = [
+    {
+      name: "Arcade Example",
+      category: "Arcade",
+      icon: "🕹️",
+      url: "https://example.com/game1/"
+    },
+    {
+      name: "Puzzle Example",
+      category: "Puzzle",
+      icon: "🧩",
+      url: "https://example.com/game2/"
+    },
+    {
+      name: "Racing Example",
+      category: "Racing",
+      icon: "🏎️",
+      url: "https://example.com/game3/"
+    },
+    {
+      name: "Adventure Example",
+      category: "Adventure",
+      icon: "⚔️",
+      url: "https://example.com/game4/"
+    }
+  ];
+
+  let currentCategory = "All";
+  let currentSearch = "";
+
+  const grid = document.getElementById("games");
+  const search = document.getElementById("search");
+  const player = document.getElementById("player");
+  const gameFrame = document.getElementById("gameFrame");
+
+  function renderGames() {
+    grid.replaceChildren();
+
+    const filtered = gameLibrary.filter(function(game) {
+      return (
+        (currentCategory === "All" ||
+         game.category === currentCategory) &&
+        (game.name.toLowerCase().includes(currentSearch.toLowerCase()) ||
+         game.category.toLowerCase().includes(currentSearch.toLowerCase()))
+      );
+    });
+
+    document.getElementById("heading").textContent =
+      currentCategory === "All" ? "Discover Games" : currentCategory + " Games";
+
+    document.getElementById("count").textContent =
+      filtered.length + " GAMES";
+
+    document.getElementById("empty").style.display =
+      filtered.length ? "none" : "block";
+
+    filtered.forEach(function(game) {
+      const card = document.createElement("article");
+      card.className = "game-card";
+
+      const art = document.createElement("div");
+      art.className = "game-art";
+      art.textContent = game.icon;
+
+      const info = document.createElement("div");
+      info.className = "game-info";
+
+      const name = document.createElement("div");
+      name.className = "game-title";
+      name.textContent = game.name;
+
+      const category = document.createElement("div");
+      category.className = "game-category";
+      category.textContent = game.category;
+
+      const play = document.createElement("button");
+      play.className = "play-button";
+      play.textContent = "PLAY NOW";
+
+      play.addEventListener("click", function() {
+        openGame(game);
+      });
+
+      info.appendChild(name);
+      info.appendChild(category);
+      info.appendChild(play);
+      card.appendChild(art);
+      card.appendChild(info);
+      grid.appendChild(card);
+    });
+  }
+
+  document.querySelectorAll(".nav-button").forEach(function(button) {
+    button.addEventListener("click", function() {
+      document.querySelectorAll(".nav-button").forEach(function(item) {
+        item.classList.remove("active");
+      });
+
+      button.classList.add("active");
+      currentCategory = button.getAttribute("data-category");
+      renderGames();
+    });
+  });
+
+  search.addEventListener("input", function() {
+    currentSearch = search.value;
+    renderGames();
+  });
+
+  document.getElementById("homeButton").addEventListener("click", function() {
+    currentCategory = "All";
+    currentSearch = "";
+    search.value = "";
+
+    document.querySelectorAll(".nav-button").forEach(function(button) {
+      button.classList.toggle(
+        "active",
+        button.getAttribute("data-category") === "All"
+      );
+    });
+
+    renderGames();
+  });
+
+  function openGame(game) {
+    let url;
+
+    try {
+      url = new URL(game.url);
+    } catch (error) {
+      alert("Invalid game URL.");
+      return;
+    }
+
+    if (url.protocol !== "https:" && url.protocol !== "http:") {
+      alert("Only HTTP and HTTPS URLs are supported.");
+      return;
+    }
+
+    document.getElementById("playerTitle").textContent = game.name;
+    player.classList.add("show");
+    gameFrame.src = url.href;
+  }
+
+  document.getElementById("close").addEventListener("click", function() {
+    if (document.fullscreenElement) {
+      document.exitFullscreen();
+    }
+
+    player.classList.remove("show");
+    gameFrame.src = "about:blank";
+  });
+
+  document.getElementById("fullscreen").addEventListener("click", async function() {
+    try {
+      if (!document.fullscreenElement) {
+        await player.requestFullscreen();
+      } else {
+        await document.exitFullscreen();
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  });
+
+  renderGames();
+
+]]>
+</script>
+
 </body>
 </html>
 </foreignObject>
 </svg>
 
-<script type="text/javascript">
 <![CDATA[
 
   // =====================================
