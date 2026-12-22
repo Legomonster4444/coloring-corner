@@ -1,20 +1,28 @@
-<svg xmlns="http://w3.org" width="100%" height="100%">
-  <foreignObject width="100%" height="100%">
-    <html xmlns="http://w3.org">
-      <head>
-        <title>My Game Portal</title>
-        <style>
-          body { margin: 0; background: #111; color: #fff; font-family: sans-serif; }
-          iframe { width: 100vw; height: 90vh; border: none; }
-        </style>
-      </head>
-      <body>
-        <h1>My Game Site</h1>
-        <iframe src="https://example.com"></iframe>
-        <script>
-          // Add your game loader or UI scripts here
-        </script>
-      </body>
-    </html>
-  </foreignObject>
+<svg width="100%" height="100%" viewBox="0 0 1920 1080" preserveAspectRatio="none" onload="init()">
+  <foreignObject id="app" width="100%" height="100%"></foreignObject>
+  <script><![CDATA[
+    function init() {
+      const ns = "http://w3.org" + "/1999/xhtml";
+      const html = document.createElementNS(ns, "html");
+      html.innerHTML = `
+        <head>
+          <title>My Game Portal</title>
+          <style>
+            body { margin: 0; background: #111; color: #fff; font-family: sans-serif; display: flex; flex-direction: column; height: 100vh; }
+            header { padding: 12px 20px; background: #1e1e1e; display: flex; justify-content: space-between; align-items: center; }
+            iframe { flex: 1; width: 100%; border: none; }
+            button { background: #3b82f6; color: white; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+          </style>
+        </head>
+        <body>
+          <header>
+            <span>My Game Site</span>
+            <button onclick="document.querySelector('iframe').requestFullscreen()">Fullscreen</button>
+          </header>
+          <iframe src="https://example.com"></iframe>
+        </body>
+      `;
+      document.getElementById("app").appendChild(html);
+    }
+  ]]></script>
 </svg>
