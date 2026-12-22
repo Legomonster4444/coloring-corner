@@ -1,553 +1,815 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg"
-     xmlns:xhtml="http://www.w3.org/1999/xhtml"
-     width="100%" height="100%">
-  <foreignObject x="0" y="0" width="100%" height="100%">
-    <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
-      <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta name="color-scheme" content="dark" />
-        <title>Nova Arcade — Play Something Great</title>
-        <style type="text/css"><![CDATA[
-          :root {
-            color-scheme: dark;
-            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-            background: #090912;
-            color: #f5f3ff;
-            font-synthesis: none;
-            text-rendering: optimizeLegibility;
-          }
-          * { box-sizing: border-box; }
-          html, body { width: 100%; min-height: 100%; margin: 0; }
-          body {
-            min-height: 100vh;
-            background:
-              radial-gradient(ellipse at 80% -10%, rgba(124, 58, 237, .20), transparent 34rem),
-              radial-gradient(ellipse at 5% 45%, rgba(59, 130, 246, .08), transparent 28rem),
-              #090912;
-            color: #f5f3ff;
-            overflow-x: hidden;
-          }
-          button, input { font: inherit; }
-          button { color: inherit; }
-          button:focus-visible, input:focus-visible, a:focus-visible {
-            outline: 2px solid #a78bfa;
-            outline-offset: 3px;
-          }
-          .app-shell { min-height: 100vh; display: grid; grid-template-columns: 248px minmax(0, 1fr); }
-          .sidebar {
-            position: sticky; top: 0; height: 100vh; min-height: 620px;
-            display: flex; flex-direction: column; padding: 25px 17px 18px;
-            background: rgba(13, 13, 25, .92); border-right: 1px solid #252339;
-            backdrop-filter: blur(18px); z-index: 5;
-          }
-          .brand { display: flex; align-items: center; gap: 12px; padding: 0 9px 30px; }
-          .brand-mark {
-            width: 40px; height: 40px; display: grid; place-items: center; border-radius: 13px;
-            color: white; font-size: 21px; font-weight: 900;
-            background: linear-gradient(135deg, #8b5cf6, #5b21b6);
-            box-shadow: 0 8px 25px rgba(124, 58, 237, .35);
-          }
-          .brand-name { font-size: 16px; line-height: 1.1; font-weight: 850; letter-spacing: .12em; }
-          .brand-sub { color: #827f9b; font-size: 9px; letter-spacing: .22em; margin-top: 5px; font-weight: 700; }
-          .side-label { padding: 0 10px; margin: 7px 0 11px; color: #77748f; font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
-          .category-list { display: grid; gap: 6px; }
-          .category-link {
-            width: 100%; display: flex; align-items: center; gap: 12px; padding: 11px 12px;
-            border: 1px solid transparent; border-radius: 11px; text-align: left;
-            background: transparent; color: #a6a2bd; cursor: pointer; font-size: 13px; font-weight: 650;
-            transition: background .16s ease, color .16s ease, border-color .16s ease;
-          }
-          .category-link:hover { background: #171629; color: #fff; }
-          .category-link.active { color: #fff; background: linear-gradient(100deg, rgba(124,58,237,.24), rgba(124,58,237,.08)); border-color: rgba(167,139,250,.22); }
-          .cat-icon { width: 20px; text-align: center; font-size: 15px; }
-          .nav-count { margin-left: auto; color: #77748f; font-size: 11px; font-variant-numeric: tabular-nums; }
-          .sidebar-spacer { flex: 1; }
-          .sidebar-tip { margin: 20px 2px 4px; padding: 15px; border: 1px solid #29253f; border-radius: 14px; background: linear-gradient(145deg, rgba(124,58,237,.14), rgba(20,18,38,.25)); }
-          .sidebar-tip strong { display: block; font-size: 12px; margin-bottom: 6px; }
-          .sidebar-tip p { color: #9691ae; font-size: 11px; line-height: 1.55; margin: 0; }
-          .sidebar-foot { padding: 18px 10px 0; color: #65617b; font-size: 10px; letter-spacing: .04em; }
-          .main-column { min-width: 0; }
-          .topbar {
-            min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px;
-            padding: 14px clamp(18px, 4vw, 54px); border-bottom: 1px solid rgba(42, 39, 63, .8);
-            background: rgba(9, 9, 18, .64); backdrop-filter: blur(18px);
-          }
-          .mobile-brand { display: none; align-items: center; gap: 9px; font-weight: 850; letter-spacing: .1em; white-space: nowrap; }
-          .search-wrap { position: relative; width: min(410px, 54vw); margin-left: auto; }
-          .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #77748f; font-size: 16px; pointer-events: none; }
-          .search-input {
-            width: 100%; height: 42px; padding: 0 42px 0 42px; border-radius: 12px;
-            color: #f5f3ff; background: #141322; border: 1px solid #2a273f; outline: none;
-            font-size: 12px; transition: border-color .15s ease, box-shadow .15s ease;
-          }
-          .search-input::placeholder { color: #69667e; }
-          .search-input:focus { border-color: #8060ce; box-shadow: 0 0 0 3px rgba(139,92,246,.12); }
-          .search-clear { position: absolute; top: 50%; right: 10px; transform: translateY(-50%); border: 0; background: none; color: #88839e; cursor: pointer; display: none; padding: 5px; }
-          .search-clear.visible { display: block; }
-          .online-pill { display: inline-flex; align-items: center; gap: 8px; color: #b9b5cb; font-size: 11px; white-space: nowrap; }
-          .online-dot { width: 7px; height: 7px; border-radius: 50%; background: #34d399; box-shadow: 0 0 12px rgba(52,211,153,.65); }
-          .content { max-width: 1500px; margin: 0 auto; padding: 34px clamp(18px, 4vw, 54px) 50px; }
-          .hero {
-            position: relative; overflow: hidden; min-height: 230px; display: flex; align-items: center;
-            padding: clamp(25px, 4vw, 48px); border: 1px solid rgba(167,139,250,.22); border-radius: 22px;
-            background: linear-gradient(105deg, rgba(36,24,70,.97), rgba(22,18,43,.92) 55%, rgba(16,18,36,.94));
-            box-shadow: 0 24px 70px rgba(0,0,0,.18);
-          }
-          .hero:before, .hero:after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; }
-          .hero:before { width: 370px; height: 370px; right: 5%; top: -190px; border: 1px solid rgba(196,181,253,.13); box-shadow: 0 0 0 28px rgba(196,181,253,.025), 0 0 0 58px rgba(196,181,253,.02); }
-          .hero:after { width: 260px; height: 260px; right: 12%; bottom: -205px; background: rgba(139,92,246,.16); filter: blur(2px); }
-          .hero-copy { position: relative; z-index: 1; max-width: 570px; }
-          .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: #c4b5fd; font-size: 10px; font-weight: 850; letter-spacing: .17em; text-transform: uppercase; }
-          .eyebrow-mark { color: #f0abfc; }
-          .hero h1 { margin: 14px 0 11px; font-size: clamp(30px, 4vw, 46px); line-height: 1.04; letter-spacing: -.045em; font-weight: 900; }
-          .hero h1 span { color: #c4b5fd; }
-          .hero p { max-width: 490px; margin: 0; color: #aaa5c1; font-size: 13px; line-height: 1.7; }
-          .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 23px; }
-          .primary-btn, .secondary-btn {
-            display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 40px;
-            padding: 0 17px; border-radius: 10px; cursor: pointer; font-size: 12px; font-weight: 800;
-            text-decoration: none; transition: transform .15s ease, background .15s ease, border-color .15s ease;
-          }
-          .primary-btn { border: 1px solid #9b7cf1; background: linear-gradient(135deg, #8b5cf6, #6d35d1); color: white; box-shadow: 0 8px 25px rgba(124,58,237,.22); }
-          .primary-btn:hover { transform: translateY(-2px); background: linear-gradient(135deg, #9c74ff, #7c45e2); }
-          .secondary-btn { border: 1px solid #40375b; background: rgba(16,14,31,.5); color: #ddd6fe; }
-          .secondary-btn:hover { background: rgba(124,58,237,.15); border-color: #6f55a8; }
-          .hero-stat { position: absolute; z-index: 1; right: clamp(25px, 5vw, 75px); bottom: 32px; display: flex; gap: 25px; }
-          .hero-stat-item { text-align: right; }
-          .hero-stat-number { color: #e9ddff; font-size: 21px; line-height: 1; font-weight: 900; }
-          .hero-stat-label { margin-top: 6px; color: #8f89a8; font-size: 9px; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
-          .section-head { display: flex; align-items: end; justify-content: space-between; gap: 15px; margin: 34px 0 17px; }
-          .section-kicker { color: #8a84a3; font-size: 9px; font-weight: 850; letter-spacing: .17em; text-transform: uppercase; }
-          .section-title { margin: 6px 0 0; font-size: 21px; line-height: 1.15; font-weight: 850; letter-spacing: -.025em; }
-          .results-count { color: #817c99; font-size: 11px; white-space: nowrap; }
-          .filter-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 19px; }
-          .filter-chip { min-height: 31px; padding: 0 12px; border: 1px solid #2d2a43; border-radius: 9px; background: #11101d; color: #928da7; cursor: pointer; font-size: 10px; font-weight: 750; }
-          .filter-chip:hover { color: #ddd6fe; border-color: #54447e; }
-          .filter-chip.active { color: #eee8ff; border-color: #7055a9; background: rgba(124,58,237,.17); }
-          .games-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; }
-          .game-card { min-width: 0; overflow: hidden; border: 1px solid #28253b; border-radius: 15px; background: linear-gradient(180deg, #171626, #11111d); transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
-          .game-card:hover { transform: translateY(-4px); border-color: #62518c; box-shadow: 0 14px 35px rgba(0,0,0,.24); }
-          .game-card-launch { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; text-align: left; }
-          .game-art { position: relative; min-height: 130px; display: grid; place-items: center; overflow: hidden; background: radial-gradient(circle at 50% 42%, var(--glow, rgba(139,92,246,.25)), transparent 65%), linear-gradient(135deg, var(--art-a, #29214c), var(--art-b, #17182d)); }
-          .game-art:before { content: ""; position: absolute; inset: 12px; border: 1px solid rgba(255,255,255,.08); border-radius: 10px; transform: rotate(-5deg) scale(1.08); }
-          .game-art:after { content: ""; position: absolute; width: 145px; height: 145px; border: 1px solid rgba(255,255,255,.10); border-radius: 50%; box-shadow: 0 0 0 18px rgba(255,255,255,.025), 0 0 0 37px rgba(255,255,255,.02); }
-          .game-art-icon { z-index: 1; display: grid; place-items: center; width: 76px; height: 76px; border: 1px solid rgba(255,255,255,.17); border-radius: 23px; background: rgba(13,11,28,.42); box-shadow: 0 12px 35px rgba(0,0,0,.25); font-size: 39px; backdrop-filter: blur(8px); }
-          .game-art-tag { position: absolute; left: 12px; top: 11px; z-index: 1; padding: 5px 7px; border: 1px solid rgba(255,255,255,.12); border-radius: 6px; background: rgba(9,9,18,.48); color: #d8d2eb; font-size: 8px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
-          .game-info { padding: 13px 13px 14px; }
-          .game-name { display: block; overflow: hidden; color: #eeeaf8; font-size: 13px; font-weight: 800; text-overflow: ellipsis; white-space: nowrap; }
-          .game-description { min-height: 31px; margin: 6px 0 12px; color: #89849d; font-size: 10px; line-height: 1.5; }
-          .game-card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-          .game-category { color: #a99bd2; font-size: 9px; font-weight: 750; }
-          .play-label { display: inline-flex; align-items: center; gap: 5px; color: #c4b5fd; font-size: 10px; font-weight: 850; }
-          .empty-state { display: none; padding: 54px 20px; border: 1px dashed #36314f; border-radius: 15px; text-align: center; color: #9a95ad; }
-          .empty-state.visible { display: block; }
-          .empty-state strong { display: block; margin-bottom: 7px; color: #eeeaf8; font-size: 14px; }
-          .player-view { display: none; }
-          .player-view.visible { display: block; }
-          .library-view.hidden { display: none; }
-          .player-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 15px; }
-          .player-title-wrap { min-width: 0; display: flex; align-items: center; gap: 13px; }
-          .back-btn { width: 39px; height: 39px; flex: 0 0 auto; display: grid; place-items: center; border: 1px solid #332e4a; border-radius: 10px; background: #151323; color: #ddd6fe; cursor: pointer; font-size: 17px; }
-          .back-btn:hover { background: #241a3e; border-color: #6e57a8; }
-          .player-heading { min-width: 0; }
-          .player-heading h2 { overflow: hidden; margin: 0; font-size: 19px; font-weight: 850; text-overflow: ellipsis; white-space: nowrap; }
-          .player-subtitle { margin-top: 5px; color: #8e89a2; font-size: 10px; }
-          .player-controls { display: flex; align-items: center; gap: 8px; }
-          .player-controls .primary-btn, .player-controls .secondary-btn { min-height: 36px; padding: 0 12px; }
-          .frame-shell { padding: 8px; border: 1px solid #37314f; border-radius: 17px; background: linear-gradient(145deg, rgba(139,92,246,.16), rgba(17,16,29,.8)); box-shadow: 0 20px 60px rgba(0,0,0,.26); }
-          .frame-inner { overflow: hidden; min-height: 440px; border: 1px solid #2d2a3f; border-radius: 11px; background: #0d0d17; }
-          .game-frame { display: block; width: 100%; height: min(72vh, 720px); min-height: 440px; border: 0; background: #0d0d17; }
-          .embed-note { display: flex; align-items: flex-start; gap: 10px; margin-top: 14px; padding: 13px 15px; border: 1px solid #34304a; border-radius: 11px; background: rgba(20,18,34,.7); color: #9691a9; font-size: 10px; line-height: 1.6; }
-          .embed-note strong { color: #d6c9ff; }
-          .embed-note-icon { color: #b69aff; font-size: 14px; }
-          .footer { padding: 25px 0 0; color: #65617a; font-size: 10px; text-align: center; }
-          .footer a { color: #a99bd2; text-decoration: none; }
-          [hidden] { display: none !important; }
-          @media (max-width: 1180px) { .games-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .hero-stat { right: 28px; } }
-          @media (max-width: 850px) {
-            .app-shell { display: block; }
-            .sidebar { position: static; height: auto; min-height: 0; display: block; padding: 13px 18px 10px; border-right: 0; border-bottom: 1px solid #252339; }
-            .brand { display: none; }
-            .side-label { display: none; }
-            .category-list { display: flex; gap: 7px; overflow-x: auto; padding: 1px 0 3px; scrollbar-width: none; }
-            .category-list::-webkit-scrollbar { display: none; }
-            .category-link { width: auto; flex: 0 0 auto; padding: 9px 11px; font-size: 11px; }
-            .nav-count, .sidebar-tip, .sidebar-spacer, .sidebar-foot { display: none; }
-            .topbar { min-height: 66px; padding: 12px 18px; }
-            .mobile-brand { display: flex; }
-            .search-wrap { width: min(360px, 52vw); }
-            .content { padding-top: 23px; }
-            .hero { min-height: 215px; }
-            .hero-stat { display: none; }
-          }
-          @media (max-width: 620px) {
-            .online-pill { display: none; }
-            .mobile-brand { font-size: 12px; }
-            .mobile-brand .brand-mark { width: 32px; height: 32px; border-radius: 10px; font-size: 17px; }
-            .search-wrap { width: min(230px, 49vw); }
-            .search-input { height: 39px; font-size: 11px; }
-            .content { padding: 18px 14px 35px; }
-            .hero { min-height: 235px; padding: 24px 21px; border-radius: 17px; }
-            .hero h1 { font-size: 34px; }
-            .hero p { font-size: 12px; }
-            .hero-actions { margin-top: 18px; }
-            .games-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-            .game-art { min-height: 112px; }
-            .game-art-icon { width: 65px; height: 65px; font-size: 32px; border-radius: 19px; }
-            .game-info { padding: 11px 10px 12px; }
-            .game-description { font-size: 9px; }
-            .section-title { font-size: 19px; }
-            .player-top { align-items: flex-start; }
-            .player-controls { flex-direction: column; align-items: stretch; }
-            .player-controls .primary-btn, .player-controls .secondary-btn { min-height: 34px; }
-            .player-heading h2 { font-size: 16px; }
-            .frame-shell { padding: 5px; }
-            .frame-inner { min-height: 390px; }
-            .game-frame { height: 68vh; min-height: 390px; }
-          }
-          @media (max-width: 380px) {
-            .mobile-brand .brand-word { display: none; }
-            .search-wrap { width: 68vw; }
-            .games-grid { grid-template-columns: 1fr; }
-            .game-art { min-height: 130px; }
-          }
-        ]]></style>
-      </head>
-      <body>
-        <div class="app-shell">
-          <aside class="sidebar" aria-label="Game categories">
-            <div class="brand">
-              <div class="brand-mark" aria-hidden="true">N</div>
-              <div><div class="brand-name">NOVA ARCADE</div><div class="brand-sub">PLAY BEYOND ORDINARY</div></div>
-            </div>
-            <div class="side-label">Browse library</div>
-            <nav class="category-list" id="categoryNav">
-              <button class="category-link active" type="button" data-category="All Games" aria-pressed="true"><span class="cat-icon">◈</span><span>All Games</span><span class="nav-count" id="countAll">5</span></button>
-              <button class="category-link" type="button" data-category="Arcade" aria-pressed="false"><span class="cat-icon">✦</span><span>Arcade</span><span class="nav-count" id="countArcade">2</span></button>
-              <button class="category-link" type="button" data-category="Puzzle" aria-pressed="false"><span class="cat-icon">▦</span><span>Puzzle</span><span class="nav-count" id="countPuzzle">2</span></button>
-              <button class="category-link" type="button" data-category="Classic" aria-pressed="false"><span class="cat-icon">♟</span><span>Classic</span><span class="nav-count" id="countClassic">1</span></button>
-            </nav>
-            <div class="sidebar-spacer"></div>
-            <div class="sidebar-tip"><strong>Quick tip ✨</strong><p>Use the search bar to find a game, or pick a category to narrow down the library.</p></div>
-            <div class="sidebar-foot">NOVA ARCADE · SINGLE-FILE EDITION</div>
-          </aside>
-
-          <div class="main-column">
-            <header class="topbar">
-              <div class="mobile-brand"><span class="brand-mark">N</span><span class="brand-word">NOVA ARCADE</span></div>
-              <div class="search-wrap">
-                <span class="search-icon" aria-hidden="true">⌕</span>
-                <input class="search-input" id="searchInput" type="search" placeholder="Search games..." autocomplete="off" aria-label="Search games" />
-                <button class="search-clear" id="clearSearch" type="button" aria-label="Clear search">✕</button>
-              </div>
-              <div class="online-pill"><span class="online-dot"></span><span>ARCADE ONLINE</span></div>
-            </header>
-
-            <main class="content">
-              <section class="library-view" id="libraryView">
-                <section class="hero" aria-labelledby="heroTitle">
-                  <div class="hero-copy">
-                    <div class="eyebrow"><span class="eyebrow-mark">✦</span> YOUR NEXT HIGH SCORE STARTS HERE</div>
-                    <h1 id="heroTitle">Find your<br /><span>next favorite.</span></h1>
-                    <p>A curated little corner of the internet for quick challenges, clever puzzles, and classic arcade fun. Pick a game and jump straight in.</p>
-                    <div class="hero-actions">
-                      <button class="primary-btn" id="featuredPlay" type="button">▶ <span>Play featured game</span></button>
-                      <button class="secondary-btn" id="browseGames" type="button">Explore library <span aria-hidden="true">↓</span></button>
-                    </div>
-                  </div>
-                  <div class="hero-stat" aria-hidden="true">
-                    <div class="hero-stat-item"><div class="hero-stat-number" id="heroGameCount">05</div><div class="hero-stat-label">Mini games</div></div>
-                    <div class="hero-stat-item"><div class="hero-stat-number">∞</div><div class="hero-stat-label">Ways to play</div></div>
-                  </div>
-                </section>
-
-                <section aria-labelledby="libraryTitle">
-                  <div class="section-head">
-                    <div><div class="section-kicker">THE COLLECTION</div><h2 class="section-title" id="libraryTitle">Explore games</h2></div>
-                    <div class="results-count" id="resultsCount">5 games</div>
-                  </div>
-                  <div class="filter-row" id="filterRow" aria-label="Filter games">
-                    <button class="filter-chip active" type="button" data-category="All Games" aria-pressed="true">All games</button>
-                    <button class="filter-chip" type="button" data-category="Arcade" aria-pressed="false">Arcade</button>
-                    <button class="filter-chip" type="button" data-category="Puzzle" aria-pressed="false">Puzzle</button>
-                    <button class="filter-chip" type="button" data-category="Classic" aria-pressed="false">Classic</button>
-                  </div>
-                  <div class="games-grid" id="gamesGrid" aria-live="polite"></div>
-                  <div class="empty-state" id="emptyState"><strong>No games found</strong>Try a different search or category.</div>
-                </section>
-                <div class="footer">Made for quick breaks and big brain moments. <span aria-hidden="true">✦</span></div>
-              </section>
-
-              <section class="player-view" id="playerView" aria-label="Game player">
-                <div class="player-top">
-                  <div class="player-title-wrap">
-                    <button class="back-btn" id="closeGame" type="button" aria-label="Back to game library">←</button>
-                    <div class="player-heading"><h2 id="playerTitle">Game title</h2><div class="player-subtitle" id="playerSubtitle">Now playing</div></div>
-                  </div>
-                  <div class="player-controls">
-                    <a class="secondary-btn" id="openExternal" href="#" target="_blank" rel="noopener noreferrer" hidden="hidden">Open in new tab ↗</a>
-                    <button class="primary-btn" id="fullscreenBtn" type="button">⛶ <span>Fullscreen</span></button>
-                  </div>
-                </div>
-                <div class="frame-shell"><div class="frame-inner">
-                  <iframe class="game-frame" id="gameFrame" title="Selected game" allow="fullscreen; autoplay; gamepad; clipboard-read; clipboard-write" allowfullscreen="allowfullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-                </div></div>
-                <div class="embed-note"><span class="embed-note-icon">ⓘ</span><div><strong>About external games:</strong> Some third-party sites block iframe embedding using security headers such as <code>X-Frame-Options</code> or Content Security Policy <code>frame-ancestors</code>. This portal cannot override those restrictions. When a site blocks embedding, use <strong>Open in new tab</strong> or choose a URL that explicitly supports embedding.</div></div>
-                <div class="footer">NOVA ARCADE · <button class="category-link" id="playerBackLink" type="button" style="display:inline-flex;width:auto;padding:3px 6px;font-size:10px">Back to library</button></div>
-              </section>
-            </main>
-          </div>
-        </div>
-      </body>
-    </html>
-  </foreignObject>
-
-  <script type="application/ecmascript"><![CDATA[
-    (function () {
-      'use strict';
-
-      var XHTML_NS = 'http://www.w3.org/1999/xhtml';
-      var byId = function (id) { return document.getElementById(id); };
-
-      function makeGameUrl(title, mode) {
-        var html = `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${title}</title><style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 50% 0%,#29204b,#10101b 65%);color:#f5f3ff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}.wrap{width:min(560px,100%);text-align:center}.tag{color:#bca8ff;font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}.title{font-size:clamp(25px,5vw,38px);font-weight:900;letter-spacing:-.04em;margin:9px 0 7px}.hint{color:#aaa4c0;font-size:13px;line-height:1.6;margin:0 0 22px}.panel{padding:18px;border:1px solid #443763;border-radius:19px;background:rgba(17,16,30,.8);box-shadow:0 20px 60px rgba(0,0,0,.3)}button{font:inherit;cursor:pointer}button:focus-visible{outline:2px solid #c4b5fd;outline-offset:3px}.action{border:1px solid #9a7bf3;border-radius:10px;background:linear-gradient(135deg,#8b5cf6,#6532c4);color:white;padding:10px 18px;font-weight:800;font-size:12px}.status{min-height:22px;margin:13px 0 0;color:#c4b5fd;font-size:12px;font-weight:700}.stats{display:flex;justify-content:center;gap:20px;color:#a8a2bb;font-size:11px;margin-bottom:14px}.stats b{color:#eee8ff;font-size:14px;margin-left:4px}.board{display:grid;gap:7px;margin:0 auto}.tile{display:grid;place-items:center;aspect-ratio:1;border-radius:9px;background:#29243d;color:#f7f3ff;font-size:clamp(15px,4vw,24px);font-weight:900}.tile.v0{background:#1c1a2d}.tile.v2{background:#ded6ff;color:#30214d}.tile.v4{background:#c6b5ff;color:#30214d}.tile.v8{background:#a78bfa}.tile.v16{background:#8b5cf6}.tile.v32{background:#7c3aed}.tile.v64{background:#6d28d9}.tile.v128,.tile.v256,.tile.v512,.tile.v1024,.tile.v2048{background:#f0abfc;color:#35133e;font-size:clamp(12px,3vw,20px)}.board4{grid-template-columns:repeat(4,1fr);max-width:360px;padding:9px;background:#171526;border-radius:12px}.snake-canvas{display:block;width:min(100%,360px);height:auto;margin:0 auto;border:1px solid #473966;border-radius:10px;background:#11101d}.ttt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:330px;margin:0 auto}.ttt button{aspect-ratio:1;border:1px solid #51436f;border-radius:12px;background:#211b35;color:#e9ddff;font-size:clamp(34px,8vw,54px);font-weight:900}.ttt button:disabled{cursor:default}.memory{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:360px;margin:0 auto}.memory button{aspect-ratio:1;border:1px solid #5a477f;border-radius:11px;background:linear-gradient(145deg,#30224e,#1b192d);font-size:clamp(19px,5vw,29px);color:white}.memory button.open{background:#38265e;border-color:#b59aff}.memory button.matched{background:#173d3a;border-color:#34d399}.reflex-box{min-height:210px;display:grid;place-items:center;border:1px solid #4a3b6c;border-radius:14px;background:#211b35;color:#dcd5f1;font-size:14px;font-weight:800;user-select:none}.reflex-box.ready{background:#116447;border-color:#43e0ad;color:white}.muted{color:#8d87a2;font-size:10px;margin-top:14px}@media(max-width:430px){.panel{padding:12px}.board4{gap:5px;padding:6px}.memory{gap:5px}}
-</style></head><body><main class="wrap"><div class="tag">NOVA ARCADE · MINI GAME</div><h1 class="title">${title}</h1><p class="hint" id="hint"></p><section class="panel" id="game"></section><div class="muted">Tip: click inside the game before using your keyboard.</div></main>
-<script>
-(function(){
-'use strict';
-const mode=${JSON.stringify(mode)};const root=document.getElementById('game');const hint=document.getElementById('hint');
-function setHint(s){hint.textContent=s;}
-if(mode==='2048'){
- setHint('Use the arrow keys or WASD to slide the tiles. Combine matching numbers to reach 2048.');
- root.innerHTML='<div class="stats"><span>SCORE <b id="score">0</b></span><span>BEST <b id="best">0</b></span></div><div class="board board4" id="board" tabindex="0" aria-label="2048 game board"></div><div class="status" id="status">Join the numbers. Reach 2048!</div><button class="action" id="restart">New game</button>';
- let cells=Array(16).fill(0),score=0,best=0,finished=false;const board=document.getElementById('board'),status=document.getElementById('status');
- function spawn(){const free=cells.map((v,i)=>v===0?i:-1).filter(i=>i>=0);if(free.length){const i=free[Math.floor(Math.random()*free.length)];cells[i]=Math.random()<.9?2:4;}}
- function render(){board.replaceChildren();cells.forEach(v=>{const d=document.createElement('div');d.className='tile v'+v;d.textContent=v||'';board.appendChild(d);});document.getElementById('score').textContent=score;document.getElementById('best').textContent=best;}
- function possible(){if(cells.includes(0))return true;for(let r=0;r<4;r++)for(let c=0;c<4;c++){const i=r*4+c;if(c<3&&cells[i]===cells[i+1]||r<3&&cells[i]===cells[i+4])return true;}return false;}
- function restart(){cells=Array(16).fill(0);score=0;finished=false;status.textContent='Join the numbers. Reach 2048!';spawn();spawn();render();board.focus();}
- function move(dir){if(finished)return;let changed=false;for(let n=0;n<4;n++){let ids=[];for(let k=0;k<4;k++){if(dir==='left')ids.push(n*4+k);if(dir==='right')ids.push(n*4+3-k);if(dir==='up')ids.push(k*4+n);if(dir==='down')ids.push((3-k)*4+n);}let vals=ids.map(i=>cells[i]).filter(v=>v!==0),out=[];for(let k=0;k<vals.length;k++){if(vals[k]===vals[k+1]){out.push(vals[k]*2);score+=vals[k]*2;k++;}else out.push(vals[k]);}while(out.length<4)out.push(0);ids.forEach((id,k)=>{if(cells[id]!==out[k])changed=true;cells[id]=out[k];});}if(changed){best=Math.max(best,score);spawn();render();if(cells.includes(2048)){finished=true;status.textContent='2048! You win. Keep going or start a new game.';}else if(!possible()){finished=true;status.textContent='No moves left. Start a new game!';}}}
- document.addEventListener('keydown',e=>{const m={ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right',ArrowUp:'up',w:'up',ArrowDown:'down',s:'down'};if(m[e.key]){e.preventDefault();move(m[e.key]);}});document.getElementById('restart').addEventListener('click',restart);restart();
-}else if(mode==='snake'){
- setHint('Guide the snake with the arrow keys. Eat the glowing fruit and avoid the walls and yourself.');
- root.innerHTML='<div class="stats"><span>SCORE <b id="score">0</b></span><span>BEST <b id="best">0</b></span></div><canvas class="snake-canvas" id="canvas" width="400" height="400" tabindex="0" aria-label="Snake game canvas"></canvas><div class="status" id="status">Use the arrow keys to move.</div><button class="action" id="restart">Start / restart</button>';
- const canvas=document.getElementById('canvas'),ctx=canvas.getContext('2d'),status=document.getElementById('status');let snake,dir,food,score,timer,dead,best=0;
- function randomFood(){let p;do{p={x:Math.floor(Math.random()*20),y:Math.floor(Math.random()*20)};}while(snake.some(s=>s.x===p.x&&s.y===p.y));return p;}
- function draw(){ctx.fillStyle='#11101d';ctx.fillRect(0,0,400,400);ctx.strokeStyle='rgba(255,255,255,.035)';for(let i=0;i<=20;i++){ctx.beginPath();ctx.moveTo(i*20,0);ctx.lineTo(i*20,400);ctx.stroke();ctx.beginPath();ctx.moveTo(0,i*20);ctx.lineTo(400,i*20);ctx.stroke();}ctx.fillStyle='#f0abfc';ctx.shadowColor='#e879f9';ctx.shadowBlur=16;ctx.beginPath();ctx.arc(food.x*20+10,food.y*20+10,7,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;snake.forEach((s,i)=>{ctx.fillStyle=i===0?'#c4b5fd':'#8b5cf6';ctx.beginPath();ctx.roundRect(s.x*20+2,s.y*20+2,16,16,5);ctx.fill();});}
- function end(){dead=true;clearInterval(timer);best=Math.max(best,score);document.getElementById('best').textContent=best;status.textContent='Game over — score '+score+'. Press restart to try again.';}
- function tick(){const head={x:snake[0].x+dir.x,y:snake[0].y+dir.y};if(head.x<0||head.y<0||head.x>=20||head.y>=20||snake.some(s=>s.x===head.x&&s.y===head.y)){end();return;}snake.unshift(head);if(head.x===food.x&&head.y===food.y){score++;document.getElementById('score').textContent=score;food=randomFood();}else snake.pop();draw();}
- function restart(){clearInterval(timer);snake=[{x:10,y:10},{x:9,y:10},{x:8,y:10}];dir={x:1,y:0};score=0;dead=false;food=randomFood();document.getElementById('score').textContent='0';status.textContent='Use the arrow keys to move.';draw();timer=setInterval(tick,115);canvas.focus();}
- document.addEventListener('keydown',e=>{const map={ArrowUp:{x:0,y:-1},ArrowDown:{x:0,y:1},ArrowLeft:{x:-1,y:0},ArrowRight:{x:1,y:0}};if(map[e.key]){e.preventDefault();const n=map[e.key];if(n.x!==-dir.x||n.y!==-dir.y)dir=n;}});document.getElementById('restart').addEventListener('click',restart);restart();
-}else if(mode==='memory'){
- setHint('Flip two cards at a time. Find all eight matching pairs in as few moves as you can.');
- root.innerHTML='<div class="stats"><span>MOVES <b id="moves">0</b></span><span>PAIRS <b id="pairs">0 / 8</b></span></div><div class="memory" id="memory"></div><div class="status" id="status">Find the matching pairs.</div><button class="action" id="restart">Shuffle cards</button>';
- const symbols=['🌙','⚡','🍀','💎','🔥','🎯','🪐','👾'];let deck,first,lock,moves,pairs;const board=document.getElementById('memory'),status=document.getElementById('status');
- function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
- function render(){board.replaceChildren();deck.forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.textContent=v.open||v.match?v.symbol:'?';b.className=(v.open?'open ':'')+(v.match?'matched':'');b.setAttribute('aria-label',v.open||v.match?'Card '+v.symbol:'Hidden card');b.disabled=v.match;b.addEventListener('click',()=>flip(i));board.appendChild(b);});document.getElementById('moves').textContent=moves;document.getElementById('pairs').textContent=pairs+' / 8';}
- function flip(i){if(lock||deck[i].open||deck[i].match)return;deck[i].open=true;if(first===null){first=i;}else{moves++;const second=i;if(deck[first].symbol===deck[second].symbol){deck[first].match=true;deck[second].match=true;pairs++;first=null;if(pairs===8)status.textContent='Perfect match! You solved it in '+moves+' moves.';}else{lock=true;const old=first;first=null;render();setTimeout(()=>{deck[old].open=false;deck[second].open=false;lock=false;render();},750);return;}}render();}
- function restart(){deck=shuffle([...symbols,...symbols]).map(symbol=>({symbol,open:false,match:false}));first=null;lock=false;moves=0;pairs=0;status.textContent='Find the matching pairs.';render();}document.getElementById('restart').addEventListener('click',restart);restart();
-}else if(mode==='tictactoe'){
- setHint('Take turns placing X and O. Get three in a row to win.');root.innerHTML='<div class="stats"><span>TURN <b id="turn">X</b></span><span>MODE <b>2 PLAYERS</b></span></div><div class="ttt" id="ttt"></div><div class="status" id="status">X goes first.</div><button class="action" id="restart">New match</button>';
- const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]],board=document.getElementById('ttt'),status=document.getElementById('status');let cells,turn,done;
- function render(){board.replaceChildren();cells.forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.textContent=v;b.disabled=!!v||done;b.setAttribute('aria-label','Square '+(i+1)+(v?', '+v:' empty'));b.addEventListener('click',()=>play(i));board.appendChild(b);});document.getElementById('turn').textContent=turn;}
- function play(i){if(done||cells[i])return;cells[i]=turn;const win=wins.find(line=>line.every(j=>cells[j]===turn));if(win){done=true;status.textContent=turn+' wins!';}else if(cells.every(Boolean)){done=true;status.textContent='It is a draw!';}else{turn=turn==='X'?'O':'X';status.textContent=turn+' goes next.';}render();}
- function restart(){cells=Array(9).fill('');turn='X';done=false;status.textContent='X goes first.';render();}document.getElementById('restart').addEventListener('click',restart);restart();
-}else if(mode==='reflex'){
- setHint('Press start, wait for the panel to turn green, then click as fast as you can.');root.innerHTML='<div class="stats"><span>BEST <b id="best">—</b></span><span>LAST <b id="last">—</b></span></div><button class="reflex-box" id="reflex" type="button">CLICK TO START</button><div class="status" id="status">Do not click until the panel turns green.</div><button class="action" id="restart">Reset</button>';
- const box=document.getElementById('reflex'),status=document.getElementById('status'),bestEl=document.getElementById('best'),lastEl=document.getElementById('last');let state='idle',startAt=0,timeout=null,best=null;
- function reset(){clearTimeout(timeout);state='idle';box.classList.remove('ready');box.textContent='CLICK TO START';status.textContent='Do not click until the panel turns green.';}
- box.addEventListener('click',()=>{if(state==='idle'){state='waiting';box.textContent='WAIT FOR GREEN…';status.textContent='Stay ready…';timeout=setTimeout(()=>{state='ready';startAt=performance.now();box.classList.add('ready');box.textContent='CLICK NOW!';status.textContent='GO!';},1000+Math.random()*3000);}else if(state==='waiting'){clearTimeout(timeout);state='idle';box.textContent='TOO SOON — TRY AGAIN';status.textContent='You clicked too early.';}else if(state==='ready'){const t=Math.round(performance.now()-startAt);lastEl.textContent=t+' ms';best=best===null?t:Math.min(best,t);bestEl.textContent=best+' ms';state='result';box.classList.remove('ready');box.textContent=t+' ms';status.textContent=t<220?'Lightning fast!':t<300?'Nice reaction!':'Try to beat your time.';}else{reset();}});document.getElementById('restart').addEventListener('click',reset);reset();
-}
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><foreignObject width="100%" height="100%"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><script><![CDATA[
+(function () {
+  var XHTML_NS = 'http://www.w3.org/1999/xhtml';
+  var root = document.querySelector('foreignObject').firstElementChild;
+  var createElementNS = document.createElementNS.bind(document);
+  Object.defineProperty(document, 'head', { get: function () { return root.querySelector('head'); }, configurable: true });
+  Object.defineProperty(document, 'body', { get: function () { return root.querySelector('body'); }, configurable: true });
+  Object.defineProperty(document, 'documentElement', { get: function () { return root; }, configurable: true });
+  document.createElement = function (tagName, options) { return createElementNS(XHTML_NS, tagName, options); };
+  // document.open() would drop the loader's window/document listeners (its
+  // gtag's included); replacing the root doesn't, so track them to drop at
+  // the swap.
+  var addEventListener = EventTarget.prototype.addEventListener, added = [];
+  EventTarget.prototype.addEventListener = function (type, fn, opts) {
+    if (this === window || this === document) added.push([this, type, fn, opts]);
+    return addEventListener.call(this, type, fn, opts);
+  };
+  window.__dropLoaderListeners = function () {
+    EventTarget.prototype.addEventListener = addEventListener;
+    added.forEach(function (a) { a[0].removeEventListener(a[1], a[2], a[3]); });
+  };
 })();
-</script></body></html>`;
-        return 'data:text/html;charset=utf-8,' + encodeURIComponent(html);
-      }
-
-      // To add a hosted game, use the same shape and replace url with its HTTPS embed URL:
-      // { name: 'Hosted game', category: 'Arcade', icon: '🌐', url: 'https://site.example/game/embed' }
-      // The five built-in games below are bundled as data URLs, so they work without another host.
-      const gameLibrary = [
-        { name: '2048 Flux', category: 'Puzzle', icon: '🔢', url: makeGameUrl('2048 Flux', '2048'), description: 'Slide, merge, and chase the 2048 tile.', artA: '#38275f', artB: '#1d2342', glow: 'rgba(180,150,255,.35)' },
-        { name: 'Neon Snake', category: 'Arcade', icon: '🐍', url: makeGameUrl('Neon Snake', 'snake'), description: 'Collect glowing fruit. Do not hit yourself.', artA: '#174a50', artB: '#18213d', glow: 'rgba(52,211,153,.28)' },
-        { name: 'Memory Match', category: 'Puzzle', icon: '🧠', url: makeGameUrl('Memory Match', 'memory'), description: 'Find every pair using your memory.', artA: '#57304e', artB: '#262044', glow: 'rgba(240,171,252,.30)' },
-        { name: 'Tic Tac Toe', category: 'Classic', icon: '⭕', url: makeGameUrl('Tic Tac Toe', 'tictactoe'), description: 'A timeless two-player showdown.', artA: '#24416b', artB: '#222044', glow: 'rgba(125,180,255,.28)' },
-        { name: 'Reaction Rush', category: 'Arcade', icon: '⚡', url: makeGameUrl('Reaction Rush', 'reflex'), description: 'Wait for green, then test your reflexes.', artA: '#633d24', artB: '#272044', glow: 'rgba(251,191,36,.28)' }
-      ];
-
-      var currentCategory = 'All Games';
-      var searchTerm = '';
-      var currentGame = null;
-      var grid = byId('gamesGrid');
-      var libraryView = byId('libraryView');
-      var playerView = byId('playerView');
-      var frame = byId('gameFrame');
-      var searchInput = byId('searchInput');
-
-      function makeElement(tag, className, text) {
-        var node = document.createElementNS(XHTML_NS, tag);
-        if (className) node.setAttribute('class', className);
-        if (text !== undefined && text !== null) node.textContent = text;
-        return node;
-      }
-
-      function countGames(category) {
-        return category === 'All Games' ? gameLibrary.length : gameLibrary.filter(function (g) { return g.category === category; }).length;
-      }
-
-      function updateCounts() {
-        byId('countAll').textContent = countGames('All Games');
-        byId('countArcade').textContent = countGames('Arcade');
-        byId('countPuzzle').textContent = countGames('Puzzle');
-        byId('countClassic').textContent = countGames('Classic');
-        byId('heroGameCount').textContent = String(gameLibrary.length).padStart(2, '0');
-      }
-
-      function filteredGames() {
-        return gameLibrary.filter(function (game) {
-          var matchesCategory = currentCategory === 'All Games' || game.category === currentCategory;
-          var haystack = (game.name + ' ' + game.category + ' ' + game.description).toLowerCase();
-          return matchesCategory && haystack.indexOf(searchTerm) !== -1;
-        });
-      }
-
-      function setActiveCategory() {
-        var buttons = document.querySelectorAll('[data-category]');
-        buttons.forEach(function (button) {
-          var active = button.getAttribute('data-category') === currentCategory;
-          button.classList.toggle('active', active);
-          button.setAttribute('aria-pressed', active ? 'true' : 'false');
-        });
-      }
-
-      function renderGames() {
-        var games = filteredGames();
-        grid.replaceChildren();
-        games.forEach(function (game) {
-          var card = makeElement('article', 'game-card');
-          var launch = makeElement('div', 'game-card-launch');
-          launch.setAttribute('role', 'button');
-          launch.setAttribute('tabindex', '0');
-          launch.setAttribute('aria-label', 'Play ' + game.name);
-          var art = makeElement('div', 'game-art');
-          art.style.setProperty('--art-a', game.artA);
-          art.style.setProperty('--art-b', game.artB);
-          art.style.setProperty('--glow', game.glow);
-          var tag = makeElement('span', 'game-art-tag', 'READY TO PLAY');
-          var icon = makeElement('span', 'game-art-icon', game.icon);
-          icon.setAttribute('aria-hidden', 'true');
-          art.appendChild(tag);
-          art.appendChild(icon);
-          var info = makeElement('div', 'game-info');
-          var name = makeElement('span', 'game-name', game.name);
-          var description = makeElement('p', 'game-description', game.description);
-          var bottom = makeElement('div', 'game-card-bottom');
-          var category = makeElement('span', 'game-category', game.category.toUpperCase());
-          var play = makeElement('span', 'play-label', 'PLAY  ↗');
-          bottom.appendChild(category);
-          bottom.appendChild(play);
-          info.appendChild(name);
-          info.appendChild(description);
-          info.appendChild(bottom);
-          launch.appendChild(art);
-          launch.appendChild(info);
-          launch.addEventListener('click', function () { openGame(game); });
-          launch.addEventListener('keydown', function (event) {
-            if (event.key === 'Enter' || event.key === ' ') {
-              event.preventDefault();
-              openGame(game);
+]]></script><script async="async" src="https://www.googletagmanager.com/gtag/js?id=G-LP4D7PRDTK"></script><script><![CDATA[
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-LP4D7PRDTK',{send_page_view:false});gtag('event','page_view',{event_callback:function(){window.__achromaPV=1;}});
+]]></script>
+    <meta charset="UTF-8"/>
+    <meta name="monetag" content="65614b721c9b2016106bababb5b67380"/>
+    <meta name="6a97888e-site-verification" content="d4d63889855151a29101653f2481e3fd"/>
+    <meta name="clckd" content="45dd952f697e3f566ecbe538b30c2408"/>
+    <meta name="purpleads-verification" content="6e859eefaa7f7b10b0e1f2c5"/>
+    <meta name="referrer" content="no-referrer-when-downgrade"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>ACH Unified School District | Official Website</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"/>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            800: '#0B2545',
+                            900: '#07182D',
+                            700: '#1B365D'
+                        },
+                        gold: {
+                            500: '#C59B27',
+                            600: '#B8860B',
+                            100: '#FEF9C3'
+                        },
+                        slate: {
+                            700: '#334155',
+                            800: '#1E293B',
+                            900: '#0F172A'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Arial', 'Helvetica', 'sans-serif']
+                    }
+                }
             }
-          });
-          card.appendChild(launch);
-          grid.appendChild(card);
-        });
-        byId('emptyState').classList.toggle('visible', games.length === 0);
-        byId('resultsCount').textContent = games.length + (games.length === 1 ? ' game' : ' games');
-        setActiveCategory();
-      }
+        }
+    </script>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #1E293B;
+            background-color: #F8FAFC;
+        }
+        .modal-backdrop {
+            background-color: rgba(15, 23, 42, 0.75);
+        }
+        /* Custom image dark gradient blend for high readability */
+        .hero-overlay {
+            background: linear-gradient(180deg, rgba(7, 24, 45, 0.75) 0%, rgba(7, 24, 45, 0.88) 100%);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
 
-      function openGame(game) {
-        currentGame = game;
-        byId('playerTitle').textContent = game.name;
-        byId('playerSubtitle').textContent = game.category + ' · Now playing';
-        frame.setAttribute('title', game.name);
-        frame.setAttribute('src', game.url);
-        var external = byId('openExternal');
-        if (game.url.indexOf('data:') === 0) {
-          external.setAttribute('hidden', 'hidden');
-          external.setAttribute('href', '#');
+    <!-- Top Emergency Notification Banner -->
+    <div id="emergencyBanner" class="bg-amber-500 text-slate-900 px-4 py-2 text-sm border-b border-amber-600 font-medium">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <span class="bg-slate-900 text-amber-400 text-xs px-2 py-0.5 rounded font-bold uppercase tracking-wider">Announcement</span>
+                <span><strong>District Update:</strong> Fall 2026-2027 Registration is now open for all returning and new students.</span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="#enrollment" class="underline text-xs hover:text-slate-950 font-bold hidden sm:inline">Learn More &amp; Register →</a>
+                <button onclick="document.getElementById(&apos;emergencyBanner&apos;).style.display=&apos;none&apos;" class="text-slate-900 hover:text-slate-950 focus:outline-none p-1" aria-label="Close Announcement">
+                    <i class="fa-solid fa-xmark"/>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Utility Navigation Bar -->
+    <div class="bg-navy-900 text-slate-200 text-xs py-2 border-b border-navy-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center space-y-2 md:space-y-0">
+            <div class="flex items-center space-x-6">
+                <span><i class="fa-solid fa-phone text-gold-500 mr-1"/> Main Office: (555) 839-2000</span>
+                <span class="hidden md:inline"><i class="fa-solid fa-location-dot text-gold-500 mr-1"/> 450 Academic Way, ACH District Office</span>
+                <span class="hidden lg:inline"><i class="fa-solid fa-clock text-gold-500 mr-1"/> Mon-Fri: 7:30 AM - 4:30 PM</span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div class="flex items-center space-x-1 border-r border-slate-700 pr-4">
+                    <i class="fa-solid fa-globe text-slate-400"/>
+                    <select id="langSelect" class="bg-transparent border-none text-xs text-slate-200 focus:outline-none cursor-pointer">
+                        <option class="bg-navy-900 text-white" value="en">English</option>
+                        <option class="bg-navy-900 text-white" value="es">Español</option>
+                        <option class="bg-navy-900 text-white" value="vi">Tiếng Việt</option>
+                        <option class="bg-navy-900 text-white" value="zh">中文</option>
+                    </select>
+                </div>
+                <a href="#staff-portal" class="hover:text-gold-500 transition-colors">Staff Portal</a>
+                <span class="text-slate-600">|</span>
+                <button onclick="openModal(&apos;contactModal&apos;)" class="hover:text-gold-500 transition-colors">Contact Us</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Institutional Header & Nav -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- District Crest Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-navy-800 text-gold-500 flex items-center justify-center rounded border-2 border-gold-500 shadow-sm">
+                        <i class="fa-solid fa-graduation-cap text-2xl"/>
+                    </div>
+                    <div>
+                        <a href="#" class="text-xl sm:text-2xl font-bold text-navy-800 tracking-tight leading-none block uppercase">
+                            ACH UNIFIED
+                        </a>
+                        <span class="text-xs text-slate-500 font-semibold tracking-widest block uppercase mt-0.5">
+                            School District #104
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center space-x-1">
+                    <a href="#about" class="px-3 py-2 text-sm font-semibold text-slate-700 hover:text-navy-800 hover:bg-slate-100 rounded">District Info</a>
+                    <a href="#schools" class="px-3 py-2 text-sm font-semibold text-slate-700 hover:text-navy-800 hover:bg-slate-100 rounded">Schools</a>
+                    <a href="#academics" class="px-3 py-2 text-sm font-semibold text-slate-700 hover:text-navy-800 hover:bg-slate-100 rounded">Academics</a>
+                    <a href="#parents" class="px-3 py-2 text-sm font-semibold text-slate-700 hover:text-navy-800 hover:bg-slate-100 rounded">Parents &amp; Students</a>
+                    <a href="#board" class="px-3 py-2 text-sm font-semibold text-slate-700 hover:text-navy-800 hover:bg-slate-100 rounded">School Board</a>
+                    <a href="#news" class="px-3 py-2 text-sm font-semibold text-slate-700 hover:text-navy-800 hover:bg-slate-100 rounded">News &amp; Calendar</a>
+                </nav>
+
+                <!-- Search & Action CTA -->
+                <div class="hidden sm:flex items-center space-x-3">
+                    <button onclick="toggleSearch()" class="p-2 text-slate-600 hover:text-navy-800 rounded-full hover:bg-slate-100" aria-label="Search">
+                        <i class="fa-solid fa-magnifying-glass"/>
+                    </button>
+                    <a href="#enrollment" class="bg-navy-800 hover:bg-navy-700 text-white font-bold text-xs uppercase px-4 py-2.5 rounded shadow-sm border border-navy-900 transition-colors">
+                        Enroll Student
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="lg:hidden flex items-center">
+                    <button onclick="toggleMobileMenu()" class="p-2 text-slate-700 hover:text-navy-800 focus:outline-none" aria-label="Toggle Mobile Menu">
+                        <i class="fa-solid fa-bars text-xl"/>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Bar Dropdown -->
+        <div id="searchBar" class="hidden bg-slate-100 border-t border-slate-200 py-3 px-4 transition-all">
+            <div class="max-w-3xl mx-auto flex items-center space-x-2">
+                <i class="fa-solid fa-magnifying-glass text-slate-400"/>
+                <input type="text" id="siteSearchInput" placeholder="Search district pages, staff directory, announcements..." class="w-full bg-white border border-slate-300 rounded px-3 py-1.5 text-sm focus:outline-none focus:border-navy-800"/>
+                <button onclick="performSearch()" class="bg-navy-800 text-white px-4 py-1.5 text-sm font-bold rounded">Search</button>
+                <button onclick="toggleSearch()" class="text-slate-500 hover:text-slate-800 px-2 text-sm">Cancel</button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 bg-white">
+            <div class="px-4 py-3 space-y-1">
+                <a href="#about" class="block px-3 py-2 rounded text-base font-semibold text-slate-700 hover:bg-slate-100">District Info</a>
+                <a href="#schools" class="block px-3 py-2 rounded text-base font-semibold text-slate-700 hover:bg-slate-100">Schools</a>
+                <a href="#academics" class="block px-3 py-2 rounded text-base font-semibold text-slate-700 hover:bg-slate-100">Academics</a>
+                <a href="#parents" class="block px-3 py-2 rounded text-base font-semibold text-slate-700 hover:bg-slate-100">Parents &amp; Students</a>
+                <a href="#board" class="block px-3 py-2 rounded text-base font-semibold text-slate-700 hover:bg-slate-100">School Board</a>
+                <a href="#news" class="block px-3 py-2 rounded text-base font-semibold text-slate-700 hover:bg-slate-100">News &amp; Calendar</a>
+                <div class="pt-2 border-t border-slate-200">
+                    <a href="#enrollment" class="block text-center w-full bg-navy-800 text-white font-bold py-2 rounded">Enroll Student</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section with Full High&#45;Res Real Background Photography -->
+    <section class="relative bg-navy-900 text-white border-b-4 border-gold-500 min-h-[520px] lg:min-h-[580px] flex items-center overflow-hidden">
+        
+        <!-- Background High&#45;Res Image -->
+        <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&amp;fit=crop&amp;w=1920&amp;q=85" alt="ACH Unified School District Main Building Campus" class="absolute inset-0 w-full h-full object-cover object-center scale-105 transform transition-transform duration-1000"/>
+
+        <!-- Dark Professional Gradient Overlay -->
+        <div class="absolute inset-0 hero-overlay"/>
+
+        <!-- Content Container -->
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 w-full z-10">
+            <div class="max-w-3xl">
+                
+                <!-- Badge -->
+                <div class="inline-flex items-center space-x-2 bg-gold-500/90 text-navy-900 font-bold text-xs uppercase tracking-widest px-3 py-1 rounded shadow-sm mb-6">
+                    <i class="fa-solid fa-award"/>
+                    <span>Official Public Education Governance</span>
+                </div>
+
+                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white mb-6 leading-tight drop-shadow-sm">
+                    Empowering Students, Inspiring Futures.
+                </h1>
+
+                <p class="text-base sm:text-xl text-slate-200 mb-8 leading-relaxed max-w-2xl font-normal drop-shadow-sm">
+                    ACH Unified School District serves over 12,000 students across 14 state-accredited elementary, middle, and high schools dedicated to academic excellence, safety, and community leadership.
+                </p>
+
+                <!-- CTA Actions -->
+                <div class="flex flex-wrap items-center gap-4">
+                    <a href="#schools" class="bg-gold-500 hover:bg-gold-600 text-slate-900 font-bold px-7 py-3.5 rounded text-sm uppercase tracking-wider transition-colors shadow-md flex items-center">
+                        <span>Explore Our Schools</span>
+                        <i class="fa-solid fa-arrow-right ml-2 text-xs"/>
+                    </a>
+                    <a href="#about" class="bg-navy-800/80 hover:bg-navy-800 text-white font-bold px-7 py-3.5 rounded text-sm tracking-wider border border-white/30 transition-colors shadow-md backdrop-blur-sm">
+                        District Mission &amp; Strategy
+                    </a>
+                </div>
+
+                <!-- Quick Stat Highlights -->
+                <div class="mt-12 pt-8 border-t border-white/20 grid grid-cols-2 sm:grid-cols-4 gap-6 text-slate-200">
+                    <div>
+                        <span class="block text-2xl font-bold text-gold-500">12,000+</span>
+                        <span class="text-xs uppercase tracking-wider font-semibold text-slate-300">Enrolled Students</span>
+                    </div>
+                    <div>
+                        <span class="block text-2xl font-bold text-gold-500">14</span>
+                        <span class="text-xs uppercase tracking-wider font-semibold text-slate-300">Public Campuses</span>
+                    </div>
+                    <div>
+                        <span class="block text-2xl font-bold text-gold-500">96%</span>
+                        <span class="text-xs uppercase tracking-wider font-semibold text-slate-300">Graduation Rate</span>
+                    </div>
+                    <div>
+                        <span class="block text-2xl font-bold text-gold-500">22:1</span>
+                        <span class="text-xs uppercase tracking-wider font-semibold text-slate-300">Student-Teacher Ratio</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Links Grid -->
+    <section class="bg-slate-100 py-10 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="sr-only">Quick Access Links</h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                <a href="#portal" class="bg-white p-4 rounded border border-slate-200 hover:border-navy-800 shadow-sm hover:shadow transition-all group text-center flex flex-col items-center">
+                    <div class="w-12 h-12 bg-navy-800/5 text-navy-800 rounded-full flex items-center justify-center mb-3 group-hover:bg-navy-800 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-user-graduate text-xl"/>
+                    </div>
+                    <span class="font-bold text-sm text-slate-800 group-hover:text-navy-800">Parent Portal</span>
+                    <span class="text-xs text-slate-500 mt-1">Grades &amp; Attendance</span>
+                </a>
+
+                <a href="#enrollment" class="bg-white p-4 rounded border border-slate-200 hover:border-navy-800 shadow-sm hover:shadow transition-all group text-center flex flex-col items-center">
+                    <div class="w-12 h-12 bg-navy-800/5 text-navy-800 rounded-full flex items-center justify-center mb-3 group-hover:bg-navy-800 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-clipboard-list text-xl"/>
+                    </div>
+                    <span class="font-bold text-sm text-slate-800 group-hover:text-navy-800">Enrollment</span>
+                    <span class="text-xs text-slate-500 mt-1">Registration &amp; Info</span>
+                </a>
+
+                <a href="#lunch" class="bg-white p-4 rounded border border-slate-200 hover:border-navy-800 shadow-sm hover:shadow transition-all group text-center flex flex-col items-center">
+                    <div class="w-12 h-12 bg-navy-800/5 text-navy-800 rounded-full flex items-center justify-center mb-3 group-hover:bg-navy-800 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-utensils text-xl"/>
+                    </div>
+                    <span class="font-bold text-sm text-slate-800 group-hover:text-navy-800">Lunch Menus</span>
+                    <span class="text-xs text-slate-500 mt-1">Nutrition Services</span>
+                </a>
+
+                <a href="#bus" class="bg-white p-4 rounded border border-slate-200 hover:border-navy-800 shadow-sm hover:shadow transition-all group text-center flex flex-col items-center">
+                    <div class="w-12 h-12 bg-navy-800/5 text-navy-800 rounded-full flex items-center justify-center mb-3 group-hover:bg-navy-800 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-bus text-xl"/>
+                    </div>
+                    <span class="font-bold text-sm text-slate-800 group-hover:text-navy-800">Bus Schedules</span>
+                    <span class="text-xs text-slate-500 mt-1">Routes &amp; Safety</span>
+                </a>
+
+                <a href="#directory" class="bg-white p-4 rounded border border-slate-200 hover:border-navy-800 shadow-sm hover:shadow transition-all group text-center flex flex-col items-center">
+                    <div class="w-12 h-12 bg-navy-800/5 text-navy-800 rounded-full flex items-center justify-center mb-3 group-hover:bg-navy-800 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-address-book text-xl"/>
+                    </div>
+                    <span class="font-bold text-sm text-slate-800 group-hover:text-navy-800">Staff Directory</span>
+                    <span class="text-xs text-slate-500 mt-1">Teacher Contacts</span>
+                </a>
+
+                <a href="#board" class="bg-white p-4 rounded border border-slate-200 hover:border-navy-800 shadow-sm hover:shadow transition-all group text-center flex flex-col items-center">
+                    <div class="w-12 h-12 bg-navy-800/5 text-navy-800 rounded-full flex items-center justify-center mb-3 group-hover:bg-navy-800 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-users text-xl"/>
+                    </div>
+                    <span class="font-bold text-sm text-slate-800 group-hover:text-navy-800">Board Meetings</span>
+                    <span class="text-xs text-slate-500 mt-1">Agendas &amp; Minutes</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Superintendent's Message Section -->
+    <section id="about" class="py-16 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Profile Photo -->
+                <div class="lg:col-span-4 flex flex-col items-center">
+                    <div class="relative w-64 h-80 rounded shadow-md overflow-hidden border-4 border-slate-100">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&amp;fit=crop&amp;w=400&amp;q=80" alt="Dr. Eleanor Vance, Superintendent" class="w-full h-full object-cover"/>
+                    </div>
+                    <div class="text-center mt-4">
+                        <h3 class="text-lg font-bold text-navy-800">Dr. Eleanor Vance</h3>
+                        <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Superintendent of Schools</p>
+                    </div>
+                </div>
+
+                <!-- Message Content -->
+                <div class="lg:col-span-8">
+                    <div class="border-l-4 border-gold-500 pl-6 py-2 mb-6">
+                        <h2 class="text-2xl sm:text-3xl font-bold text-navy-800">Message from Leadership</h2>
+                        <p class="text-sm text-slate-500 mt-1">Building rigorous, inclusive, and future-focused educational pathways.</p>
+                    </div>
+                    <blockquote class="text-base text-slate-700 space-y-4 leading-relaxed">
+                        <p>
+                            "Welcome to ACH Unified School District. Our commitment extends beyond traditional education; we cultivate analytical thinking, civic responsibility, and lifelong learning for every child in our community."
+                        </p>
+                        <p>
+                            "As we advance our Strategic Plan, we continue investing in modern laboratory facilities, expanding AP and Career Technical Pathways, and ensuring that every school maintains high safety and support standards."
+                        </p>
+                    </blockquote>
+                    <div class="mt-8 flex flex-wrap items-center gap-4">
+                        <a href="#strategic-plan" class="bg-navy-800 text-white font-bold text-xs uppercase px-5 py-2.5 rounded hover:bg-navy-700 transition-colors">
+                            Read Strategic Plan PDF
+                        </a>
+                        <a href="#district-leadership" class="text-navy-800 font-bold text-xs hover:underline flex items-center">
+                            Meet the Board of Education <i class="fa-solid fa-arrow-right ml-2"/>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive School Directory -->
+    <section id="schools" class="py-16 bg-slate-50 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8">
+                <div>
+                    <span class="text-xs font-bold text-gold-600 uppercase tracking-widest block mb-1">Our Educational Facilities</span>
+                    <h2 class="text-3xl font-bold text-navy-800">District Schools Directory</h2>
+                </div>
+                
+                <!-- Filter Tabs -->
+                <div class="mt-4 md:mt-0 flex flex-wrap gap-2" id="schoolFilters">
+                    <button onclick="filterSchools(&apos;all&apos;)" class="school-tab-btn active bg-navy-800 text-white text-xs font-bold px-4 py-2 rounded">All Schools</button>
+                    <button onclick="filterSchools(&apos;high&apos;)" class="school-tab-btn bg-white text-slate-700 border border-slate-300 text-xs font-bold px-4 py-2 rounded hover:bg-slate-100">High Schools</button>
+                    <button onclick="filterSchools(&apos;middle&apos;)" class="school-tab-btn bg-white text-slate-700 border border-slate-300 text-xs font-bold px-4 py-2 rounded hover:bg-slate-100">Middle Schools</button>
+                    <button onclick="filterSchools(&apos;elementary&apos;)" class="school-tab-btn bg-white text-slate-700 border border-slate-300 text-xs font-bold px-4 py-2 rounded hover:bg-slate-100">Elementary</button>
+                </div>
+            </div>
+
+            <!-- School Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" id="schoolGrid">
+                
+                <!-- Card 1: Central High -->
+                <div class="school-card bg-white rounded border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow" data-category="high">
+                    <div class="h-44 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="ACH Central High School" class="w-full h-full object-cover"/>
+                        <span class="absolute top-2 right-2 bg-navy-800 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase">Grades 9-12</span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-base text-navy-800">ACH Central High School</h3>
+                        <p class="text-xs text-slate-500 mt-1 mb-4"><i class="fa-solid fa-user-tie text-gold-600 mr-1"/> Principal: Marcus Vance</p>
+                        
+                        <div class="text-xs text-slate-600 space-y-1.5 border-t border-slate-100 pt-3">
+                            <p><i class="fa-solid fa-location-dot w-4 text-slate-400"/> 100 Panther Way, ACH</p>
+                            <p><i class="fa-solid fa-phone w-4 text-slate-400"/> (555) 839-2100</p>
+                        </div>
+                        <a href="#" class="mt-4 block text-center bg-slate-100 hover:bg-navy-800 hover:text-white text-slate-800 text-xs font-bold py-2 rounded transition-colors">
+                            Visit School Website
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 2: West Middle School -->
+                <div class="school-card bg-white rounded border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow" data-category="middle">
+                    <div class="h-44 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="ACH West Middle School" class="w-full h-full object-cover"/>
+                        <span class="absolute top-2 right-2 bg-navy-800 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase">Grades 6-8</span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-base text-navy-800">ACH West Middle School</h3>
+                        <p class="text-xs text-slate-500 mt-1 mb-4"><i class="fa-solid fa-user-tie text-gold-600 mr-1"/> Principal: Sarah Jenkins</p>
+                        
+                        <div class="text-xs text-slate-600 space-y-1.5 border-t border-slate-100 pt-3">
+                            <p><i class="fa-solid fa-location-dot w-4 text-slate-400"/> 450 Westside Blvd, ACH</p>
+                            <p><i class="fa-solid fa-phone w-4 text-slate-400"/> (555) 839-2200</p>
+                        </div>
+                        <a href="#" class="mt-4 block text-center bg-slate-100 hover:bg-navy-800 hover:text-white text-slate-800 text-xs font-bold py-2 rounded transition-colors">
+                            Visit School Website
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 3: Oakridge Elementary -->
+                <div class="school-card bg-white rounded border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow" data-category="elementary">
+                    <div class="h-44 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Oakridge Elementary School" class="w-full h-full object-cover"/>
+                        <span class="absolute top-2 right-2 bg-navy-800 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase">Grades K-5</span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-base text-navy-800">Oakridge Elementary</h3>
+                        <p class="text-xs text-slate-500 mt-1 mb-4"><i class="fa-solid fa-user-tie text-gold-600 mr-1"/> Principal: David Ross</p>
+                        
+                        <div class="text-xs text-slate-600 space-y-1.5 border-t border-slate-100 pt-3">
+                            <p><i class="fa-solid fa-location-dot w-4 text-slate-400"/> 822 Oakridge Lane, ACH</p>
+                            <p><i class="fa-solid fa-phone w-4 text-slate-400"/> (555) 839-2300</p>
+                        </div>
+                        <a href="#" class="mt-4 block text-center bg-slate-100 hover:bg-navy-800 hover:text-white text-slate-800 text-xs font-bold py-2 rounded transition-colors">
+                            Visit School Website
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 4: Pinecrest Elementary -->
+                <div class="school-card bg-white rounded border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow" data-category="elementary">
+                    <div class="h-44 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Pinecrest STEM Elementary" class="w-full h-full object-cover"/>
+                        <span class="absolute top-2 right-2 bg-navy-800 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase">Grades K-5</span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-base text-navy-800">Pinecrest STEM Elementary</h3>
+                        <p class="text-xs text-slate-500 mt-1 mb-4"><i class="fa-solid fa-user-tie text-gold-600 mr-1"/> Principal: Elena Rostova</p>
+                        
+                        <div class="text-xs text-slate-600 space-y-1.5 border-t border-slate-100 pt-3">
+                            <p><i class="fa-solid fa-location-dot w-4 text-slate-400"/> 120 Pinecrest Road, ACH</p>
+                            <p><i class="fa-solid fa-phone w-4 text-slate-400"/> (555) 839-2400</p>
+                        </div>
+                        <a href="#" class="mt-4 block text-center bg-slate-100 hover:bg-navy-800 hover:text-white text-slate-800 text-xs font-bold py-2 rounded transition-colors">
+                            Visit School Website
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- News & Events Agenda Split Section -->
+    <section id="news" class="py-16 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                
+                <!-- News Column -->
+                <div class="lg:col-span-7">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-bold text-navy-800 border-l-4 border-navy-800 pl-3">District News &amp; Releases</h2>
+                        <a href="#" class="text-xs font-bold text-navy-800 hover:underline">View All News →</a>
+                    </div>
+
+                    <div class="space-y-6">
+                        <article class="flex flex-col sm:flex-row gap-4 border-b border-slate-200 pb-6">
+                            <div class="sm:w-36 h-28 bg-slate-100 rounded overflow-hidden shrink-0">
+                                <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&amp;fit=crop&amp;w=400&amp;q=80" alt="News Image" class="w-full h-full object-cover"/>
+                            </div>
+                            <div>
+                                <span class="text-xs text-slate-500 font-semibold"><i class="fa-regular fa-calendar mr-1"/> October 8, 2026</span>
+                                <h3 class="font-bold text-base text-navy-800 hover:text-gold-600 transition-colors mt-1">
+                                    <a href="#">ACH Unified Receives National STEM Excellence Accreditation</a>
+                                </h3>
+                                <p class="text-xs text-slate-600 mt-2 line-clamp-2">
+                                    The State Board of Education officially recognized ACH District's modernized science labs and curriculum standardizations during Tuesday's quarterly assembly.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="flex flex-col sm:flex-row gap-4 border-b border-slate-200 pb-6">
+                            <div class="sm:w-36 h-28 bg-slate-100 rounded overflow-hidden shrink-0">
+                                <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&amp;fit=crop&amp;w=400&amp;q=80" alt="News Image" class="w-full h-full object-cover"/>
+                            </div>
+                            <div>
+                                <span class="text-xs text-slate-500 font-semibold"><i class="fa-regular fa-calendar mr-1"/> October 2, 2026</span>
+                                <h3 class="font-bold text-base text-navy-800 hover:text-gold-600 transition-colors mt-1">
+                                    <a href="#">School Board Approves Facility Upgrade Bond Initiative</a>
+                                </h3>
+                                <p class="text-xs text-slate-600 mt-2 line-clamp-2">
+                                    Funds allocated under Resolution 2026-B will enhance campus security systems, HVAC filtration, and athletic fields across middle schools.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="flex flex-col sm:flex-row gap-4">
+                            <div class="sm:w-36 h-28 bg-slate-100 rounded overflow-hidden shrink-0">
+                                <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&amp;fit=crop&amp;w=400&amp;q=80" alt="News Image" class="w-full h-full object-cover"/>
+                            </div>
+                            <div>
+                                <span class="text-xs text-slate-500 font-semibold"><i class="fa-regular fa-calendar mr-1"/> September 25, 2026</span>
+                                <h3 class="font-bold text-base text-navy-800 hover:text-gold-600 transition-colors mt-1">
+                                    <a href="#">Annual District Art &amp; Music Showcase Date Announced</a>
+                                </h3>
+                                <p class="text-xs text-slate-600 mt-2 line-clamp-2">
+                                    Student performers and visual artists will present their works at the Central High School Auditorium next month.
+                                </p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- Events Column -->
+                <div class="lg:col-span-5 bg-slate-50 p-6 rounded border border-slate-200">
+                    <div class="flex justify-between items-center mb-6 border-b border-slate-200 pb-3">
+                        <h2 class="text-xl font-bold text-navy-800">District Calendar</h2>
+                        <a href="#" class="text-xs font-bold text-navy-800 hover:underline">Full Calendar →</a>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-4 bg-white p-3 rounded border border-slate-200">
+                            <div class="bg-navy-800 text-white p-2 rounded text-center min-w-[50px]">
+                                <span class="block text-xs font-bold uppercase">OCT</span>
+                                <span class="block text-lg font-bold leading-none">14</span>
+                            </div>
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">Board Meeting</span>
+                                <h4 class="font-bold text-sm text-slate-800 mt-1">Regular School Board Meeting</h4>
+                                <p class="text-xs text-slate-500"><i class="fa-regular fa-clock mr-1"/> 6:30 PM | District Office Center</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4 bg-white p-3 rounded border border-slate-200">
+                            <div class="bg-navy-800 text-white p-2 rounded text-center min-w-[50px]">
+                                <span class="block text-xs font-bold uppercase">OCT</span>
+                                <span class="block text-lg font-bold leading-none">22</span>
+                            </div>
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">Academics</span>
+                                <h4 class="font-bold text-sm text-slate-800 mt-1">Parent-Teacher Conferences (Minimum Day)</h4>
+                                <p class="text-xs text-slate-500"><i class="fa-regular fa-clock mr-1"/> All District Schools</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4 bg-white p-3 rounded border border-slate-200">
+                            <div class="bg-navy-800 text-white p-2 rounded text-center min-w-[50px]">
+                                <span class="block text-xs font-bold uppercase">NOV</span>
+                                <span class="block text-lg font-bold leading-none">03</span>
+                            </div>
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">Holiday</span>
+                                <h4 class="font-bold text-sm text-slate-800 mt-1">Staff Development Day (No Students)</h4>
+                                <p class="text-xs text-slate-500"><i class="fa-regular fa-clock mr-1"/> District-Wide</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4 bg-white p-3 rounded border border-slate-200">
+                            <div class="bg-navy-800 text-white p-2 rounded text-center min-w-[50px]">
+                                <span class="block text-xs font-bold uppercase">NOV</span>
+                                <span class="block text-lg font-bold leading-none">11</span>
+                            </div>
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-purple-700 bg-purple-50 px-2 py-0.5 rounded border border-purple-200">Holiday</span>
+                                <h4 class="font-bold text-sm text-slate-800 mt-1">Veterans Day Observed - Schools Closed</h4>
+                                <p class="text-xs text-slate-500"><i class="fa-regular fa-clock mr-1"/> All District Facilities</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Comprehensive District Footer -->
+    <footer class="bg-navy-900 text-slate-300 mt-auto border-t-4 border-gold-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
+                
+                <div class="lg:col-span-2">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 bg-white/10 text-gold-500 flex items-center justify-center rounded border border-gold-500">
+                            <i class="fa-solid fa-graduation-cap text-xl"/>
+                        </div>
+                        <span class="text-xl font-bold text-white tracking-wider">ACH UNIFIED SCHOOL DISTRICT</span>
+                    </div>
+                    <p class="text-xs text-slate-400 mb-4 leading-relaxed pr-6">
+                        Dedicated to maintaining standard academic excellence, fiscal transparency, and community-driven educational opportunities for all public school students within the region.
+                    </p>
+                    <div class="text-xs text-slate-400 space-y-1">
+                        <p><strong class="text-slate-200">District Office:</strong> 450 Academic Way, ACH City</p>
+                        <p><strong class="text-slate-200">Phone:</strong> (555) 839-2000 | <strong class="text-slate-200">Fax:</strong> (555) 839-2001</p>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-bold text-gold-500 uppercase tracking-wider mb-4">Governance</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#board" class="hover:text-white transition-colors">School Board Members</a></li>
+                        <li><a href="#agendas" class="hover:text-white transition-colors">Agendas &amp; Minutes</a></li>
+                        <li><a href="#policies" class="hover:text-white transition-colors">District Policies &amp; Code</a></li>
+                        <li><a href="#budget" class="hover:text-white transition-colors">Budget &amp; Financials</a></li>
+                        <li><a href="#superintendent" class="hover:text-white transition-colors">Superintendent Office</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-bold text-gold-500 uppercase tracking-wider mb-4">Community &amp; Services</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#careers" class="hover:text-white transition-colors">Human Resources / Employment</a></li>
+                        <li><a href="#transportation" class="hover:text-white transition-colors">Transportation Dept</a></li>
+                        <li><a href="#nutrition" class="hover:text-white transition-colors">Food &amp; Nutrition Services</a></li>
+                        <li><a href="#special-ed" class="hover:text-white transition-colors">Special Education</a></li>
+                        <li><a href="#health" class="hover:text-white transition-colors">Health Services &amp; Nursing</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-bold text-gold-500 uppercase tracking-wider mb-4">Connect</h4>
+                    <div class="flex space-x-3 mb-4 text-lg">
+                        <a href="#" class="w-8 h-8 rounded bg-slate-800 flex items-center justify-center hover:bg-gold-500 hover:text-navy-900 transition-colors" aria-label="Facebook"><i class="fa-brands fa-facebook-f"/></a>
+                        <a href="#" class="w-8 h-8 rounded bg-slate-800 flex items-center justify-center hover:bg-gold-500 hover:text-navy-900 transition-colors" aria-label="X Twitter"><i class="fa-brands fa-x-twitter"/></a>
+                        <a href="#" class="w-8 h-8 rounded bg-slate-800 flex items-center justify-center hover:bg-gold-500 hover:text-navy-900 transition-colors" aria-label="YouTube"><i class="fa-brands fa-youtube"/></a>
+                    </div>
+                    <p class="text-[11px] text-slate-400">Sign up for district notifications:</p>
+                    <div class="mt-2 flex">
+                        <input type="email" placeholder="Email address" class="bg-slate-800 border border-slate-700 text-xs px-2.5 py-1.5 rounded-l w-full focus:outline-none focus:border-gold-500 text-white"/>
+                        <button class="bg-gold-500 text-navy-900 font-bold px-3 py-1.5 text-xs rounded-r hover:bg-gold-600 transition-colors">Join</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="border-t border-slate-800 pt-8 text-[11px] text-slate-400 space-y-3">
+                <p>
+                    <strong>Non-Discrimination Statement:</strong> ACH Unified School District does not discriminate on the basis of race, color, national origin, sex, disability, or age in its programs and activities and provides equal access to designated youth groups. Title IX Coordinator Contact: (555) 839-2020.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-between items-center pt-2 text-slate-500 border-t border-slate-800/60">
+                    <p>© 2026 ACH Unified School District. All Rights Reserved.</p>
+                    <div class="flex space-x-4 mt-2 sm:mt-0">
+                        <a href="#" class="hover:underline">Accessibility Statement</a>
+                        <a href="#" class="hover:underline">Privacy Policy</a>
+                        <a href="#" class="hover:underline">Terms of Use</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Contact Form Modal -->
+    <div id="contactModal" class="fixed inset-0 modal-backdrop flex items-center justify-center z-50 hidden p-4">
+        <div class="bg-white rounded-lg shadow-xl max-w-lg w-full overflow-hidden border border-slate-200">
+            <div class="bg-navy-800 text-white px-6 py-4 flex justify-between items-center">
+                <h3 class="font-bold text-lg"><i class="fa-solid fa-envelope text-gold-500 mr-2"/> District Inquiries</h3>
+                <button onclick="closeModal(&apos;contactModal&apos;)" class="text-slate-300 hover:text-white"><i class="fa-solid fa-xmark text-lg"/></button>
+            </div>
+            <form id="districtContactForm" onsubmit="handleFormSubmit(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Full Name *</label>
+                    <input type="text" required="" class="w-full border border-slate-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-navy-800"/>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Email Address *</label>
+                    <input type="email" required="" class="w-full border border-slate-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-navy-800"/>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Department / Topic</label>
+                    <select class="w-full border border-slate-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-navy-800">
+                        <option>General District Inquiry</option>
+                        <option>Enrollment &amp; Registration</option>
+                        <option>Superintendent / School Board</option>
+                        <option>Student Records / Transcripts</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Message *</label>
+                    <textarea rows="4" required="" class="w-full border border-slate-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-navy-800"/>
+                </div>
+                <div class="flex justify-end space-x-3 pt-2">
+                    <button type="button" onclick="closeModal(&apos;contactModal&apos;)" class="px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100 rounded">Cancel</button>
+                    <button type="submit" class="px-5 py-2 text-xs font-bold bg-navy-800 hover:bg-navy-700 text-white rounded">Submit Inquiry</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Feedback Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-navy-900 text-white border-l-4 border-gold-500 px-4 py-3 rounded shadow-lg z-50 hidden transition-all flex items-center space-x-3">
+        <i class="fa-solid fa-circle-check text-gold-500"/>
+        <span id="toastMessage" class="text-sm font-medium">Message sent successfully!</span>
+    </div>
+
+    <!-- JavaScript Interactions -->
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        function toggleSearch() {
+            const searchBar = document.getElementById('searchBar');
+            searchBar.classList.toggle('hidden');
+            if(!searchBar.classList.contains('hidden')) {
+                document.getElementById('siteSearchInput').focus();
+            }
+        }
+
+        function performSearch() {
+            const query = document.getElementById('siteSearchInput').value;
+            if(query.trim() !== '') {
+                showToast(`Search query submitted for: "${query}"`);
+                toggleSearch();
+            }
+        }
+
+        function filterSchools(category) {
+            const cards = document.querySelectorAll('.school-card');
+            const buttons = document.querySelectorAll('.school-tab-btn');
+
+            buttons.forEach(btn =&gt; {
+                btn.classList.remove('bg-navy-800', 'text-white', 'active');
+                btn.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-300');
+            });
+
+            event.currentTarget.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-300');
+            event.currentTarget.classList.add('bg-navy-800', 'text-white', 'active');
+
+            cards.forEach(card =&gt; {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function openModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            closeModal('contactModal');
+            showToast('Your message has been submitted to the District Office.');
+            document.getElementById('districtContactForm').reset();
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            toastMessage.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() =&gt; {
+                toast.classList.add('hidden');
+            }, 4000);
+        }
+    </script>
+
+<script><![CDATA[
+(function () {
+  setTimeout(async function () {
+    try {
+      var res = await fetch("app.svg", { cache: 'reload' });
+      var doc = new DOMParser().parseFromString(await res.text(), 'image/svg+xml');
+      if (doc.getElementsByTagName('parsererror').length) throw new Error('bad svg');
+      var _t=setTimeout(function(){},0);for(var _i=0;_i<=_t;_i++){clearTimeout(_i);clearInterval(_i);}var _r=requestAnimationFrame(function(){});for(var _j=0;_j<=_r;_j++)cancelAnimationFrame(_j);['google_tag_manager','google_tag_data','dataLayer','gtag'].forEach(function(k){try{if(!delete window[k])window[k]=undefined;}catch(e){}});
+      var svgRoot = document.children[0];
+      delete document.head; delete document.body; delete document.documentElement; delete document.createElement;
+      window.__dropLoaderListeners(); delete window.__dropLoaderListeners;
+      var root = document.importNode(doc.documentElement, true);
+      // A copy of the (live) list: replacing each script below removes it from
+      // getElementsByTagNameNS's result, and walking that live list skipped
+      // every other script. Chrome ran the skipped parser copies anyway;
+      // Firefox and Safari don't, so achroma.js never loaded there (white page).
+      var pending = Array.prototype.slice.call(root.getElementsByTagNameNS('*', 'script')).map(function (s) {
+        var mark = document.createComment('');
+        s.parentNode.replaceChild(mark, s);
+        return [mark, s];
+      });
+      document.replaceChild(root, svgRoot);
+      for (var i = 0; i < pending.length; i++) {
+        var mark = pending[i][0], old = pending[i][1];
+        var s = document.createElementNS(old.namespaceURI, 'script');
+        for (var a = 0; a < old.attributes.length; a++) s.setAttribute(old.attributes[a].name, old.attributes[a].value);
+        s.textContent = old.textContent;
+        var external = old.hasAttribute('src') || old.hasAttribute('href');
+        if (external && !old.hasAttribute('async')) {
+          await new Promise(function (done) { s.onload = s.onerror = done; mark.parentNode.replaceChild(s, mark); });
         } else {
-          external.removeAttribute('hidden');
-          external.setAttribute('href', game.url);
+          mark.parentNode.replaceChild(s, mark);
         }
-        libraryView.classList.add('hidden');
-        playerView.classList.add('visible');
-        window.scrollTo(0, 0);
       }
-
-      function closeGame() {
-        frame.setAttribute('src', 'about:blank');
-        frame.removeAttribute('srcdoc');
-        playerView.classList.remove('visible');
-        libraryView.classList.remove('hidden');
-        currentGame = null;
-        window.scrollTo(0, 0);
-      }
-
-      function chooseCategory(category) {
-        currentCategory = category;
-        renderGames();
-      }
-
-      document.querySelectorAll('[data-category]').forEach(function (button) {
-        button.addEventListener('click', function () { chooseCategory(button.getAttribute('data-category')); });
-      });
-      searchInput.addEventListener('input', function () {
-        searchTerm = searchInput.value.trim().toLowerCase();
-        byId('clearSearch').classList.toggle('visible', searchTerm.length > 0);
-        renderGames();
-      });
-      byId('clearSearch').addEventListener('click', function () {
-        searchInput.value = '';
-        searchTerm = '';
-        byId('clearSearch').classList.remove('visible');
-        renderGames();
-        searchInput.focus();
-      });
-      byId('featuredPlay').addEventListener('click', function () { openGame(gameLibrary[0]); });
-      byId('browseGames').addEventListener('click', function () { byId('libraryTitle').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-      byId('closeGame').addEventListener('click', closeGame);
-      byId('playerBackLink').addEventListener('click', closeGame);
-      byId('fullscreenBtn').addEventListener('click', function () {
-        var target = frame;
-        var request = target.requestFullscreen || target.webkitRequestFullscreen;
-        if (request) {
-          try {
-            var result = request.call(target);
-            if (result && typeof result.catch === 'function') result.catch(function () { byId('playerSubtitle').textContent = 'Fullscreen was not available in this browser.'; });
-          } catch (error) {
-            byId('playerSubtitle').textContent = 'Fullscreen was not available in this browser.';
-          }
-        } else {
-          byId('playerSubtitle').textContent = 'Fullscreen is not supported in this browser.';
-        }
-      });
-      document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape' && playerView.classList.contains('visible') && document.fullscreenElement === null) closeGame();
-        if (event.key === '/' && !playerView.classList.contains('visible') && document.activeElement !== searchInput) {
-          event.preventDefault();
-          searchInput.focus();
-        }
-      });
-      document.addEventListener('fullscreenchange', function () {
-        byId('fullscreenBtn').textContent = document.fullscreenElement ? '⤢ Exit fullscreen' : '⛶ Fullscreen';
-      });
-
-      updateCounts();
-      renderGames();
-    })();
-  ]]></script>
-</svg>
+      window.dispatchEvent(new Event('load'));
+    } catch (e) {}
+  }, 500);
+})();
+]]></script></body></html></foreignObject></svg>
