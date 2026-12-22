@@ -2,354 +2,508 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg"
      xmlns:xhtml="http://www.w3.org/1999/xhtml"
-     width="100%" height="100%"
-     viewBox="0 0 1440 900"
-     preserveAspectRatio="none">
+     width="100%" height="100%" viewBox="0 0 1440 900">
 
   <foreignObject x="0" y="0" width="100%" height="100%">
     <html xmlns="http://www.w3.org/1999/xhtml">
       <head>
         <meta charset="UTF-8" />
-        <meta name="viewport"
-              content="width=device-width, initial-scale=1.0" />
-        <title>GameHub Gaming Portal</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Arcade Gaming Portal</title>
 
         <style type="text/css">
         <![CDATA[
-          * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-          }
+          * { box-sizing: border-box; }
 
           html, body {
+            margin: 0;
             width: 100%;
             height: 100%;
-            background: #080d19;
-            color: #f8fafc;
+            background: #090b12;
+            color: #e8eaf2;
             font-family: Arial, sans-serif;
-          }
-
-          body {
-            display: flex;
-            flex-direction: column;
             overflow: hidden;
           }
 
-          header {
-            height: 68px;
-            min-height: 68px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 25px;
-            background: #111827;
-            border-bottom: 1px solid #263449;
-          }
+          button, input { font: inherit; }
 
-          .logo {
-            font-size: 24px;
-            font-weight: bold;
-            color: #60a5fa;
-          }
-
-          .logo span {
-            color: white;
-          }
-
-          button, select {
-            padding: 11px 15px;
-            background: #1e293b;
-            color: white;
-            border: 1px solid #334155;
-            border-radius: 8px;
+          button {
             cursor: pointer;
-            font-size: 14px;
+            color: inherit;
           }
 
-          button:hover, select:hover {
-            background: #334155;
+          .app {
+            display: flex;
+            width: 100%;
+            height: 100%;
           }
 
-          main {
-            flex: 1;
-            min-height: 0;
+          .sidebar {
+            width: 220px;
+            min-width: 220px;
+            background: #10131e;
+            border-right: 1px solid #252a39;
+            padding: 22px 13px;
             display: flex;
             flex-direction: column;
-            padding: 22px;
-            gap: 18px;
           }
 
-          .intro {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 15px;
+          .brand {
+            font-size: 23px;
+            font-weight: 900;
+            padding: 0 12px 30px;
+            color: #a78bfa;
           }
 
-          h1 {
-            font-size: 25px;
+          .brand span { color: white; }
+
+          .nav-label {
+            color: #747d91;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            padding: 12px;
           }
 
-          .subtitle {
-            color: #94a3b8;
-            margin-top: 6px;
+          .nav-button {
+            border: 0;
+            background: transparent;
+            text-align: left;
+            padding: 12px;
+            border-radius: 8px;
+            color: #a5adbf;
+            margin-bottom: 4px;
             font-size: 13px;
           }
 
-          .controls {
-            display: flex;
-            align-items: center;
-            gap: 10px;
+          .nav-button:hover,
+          .nav-button.active {
+            background: #242139;
+            color: #c4b5fd;
           }
 
-          .viewer {
+          .sidebar-bottom {
+            margin-top: auto;
+            color: #626c80;
+            font-size: 11px;
+            padding: 12px;
+          }
+
+          .main {
             flex: 1;
-            min-height: 0;
+            min-width: 0;
             display: flex;
             flex-direction: column;
-            background: #111827;
-            border: 1px solid #334155;
+          }
+
+          .topbar {
+            height: 68px;
+            min-height: 68px;
+            border-bottom: 1px solid #252a39;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+          }
+
+          .search {
+            width: min(400px, 70%);
+            background: #151925;
+            border: 1px solid #292f40;
+            border-radius: 8px;
+            color: white;
+            padding: 11px 14px;
+            outline: none;
+          }
+
+          .search:focus { border-color: #8b5cf6; }
+
+          .action {
+            background: #1b2030;
+            border: 1px solid #30374a;
+            padding: 10px 13px;
+            border-radius: 8px;
+            font-size: 12px;
+          }
+
+          .content {
+            padding: 27px;
+            overflow-y: auto;
+            flex: 1;
+          }
+
+          .heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 23px;
+          }
+
+          h1 {
+            font-size: 26px;
+            margin: 0;
+          }
+
+          .muted {
+            color: #828ba0;
+            font-size: 12px;
+            margin-top: 7px;
+          }
+
+          .count {
+            color: #a78bfa;
+            background: #211c36;
+            border-radius: 20px;
+            padding: 7px 12px;
+            font-size: 11px;
+          }
+
+          .games {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+            gap: 17px;
+          }
+
+          .game-card {
+            background: #141824;
+            border: 1px solid #292f40;
             border-radius: 12px;
             overflow: hidden;
           }
 
-          .viewer-top {
-            min-height: 44px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0 15px;
-            background: #172235;
-            font-size: 13px;
+          .game-card:hover {
+            border-color: #8b5cf6;
           }
 
-          #status {
-            color: #4ade80;
-          }
-
-          .frame-wrap {
-            position: relative;
-            flex: 1;
-            min-height: 0;
-            background: #050914;
-          }
-
-          iframe {
-            width: 100%;
-            height: 100%;
-            border: 0;
-            display: block;
-            background: #050914;
-          }
-
-          .placeholder {
-            position: absolute;
-            inset: 0;
+          .game-art {
+            height: 125px;
             display: flex;
             align-items: center;
             justify-content: center;
-            text-align: center;
-            color: #94a3b8;
-            pointer-events: none;
+            font-size: 48px;
+            background: linear-gradient(135deg, #292044, #171c30);
           }
 
-          footer {
-            text-align: center;
-            color: #64748b;
+          .game-info { padding: 14px; }
+
+          .game-title {
+            font-size: 14px;
+            font-weight: bold;
+          }
+
+          .game-category {
+            color: #8c95aa;
             font-size: 11px;
+            margin-top: 7px;
           }
 
-          @media(max-width: 600px) {
-            header {
-              padding: 0 13px;
+          .play-button {
+            width: 100%;
+            margin-top: 13px;
+            padding: 10px;
+            border: 0;
+            border-radius: 7px;
+            background: #7049d9;
+            color: white;
+            font-weight: bold;
+            font-size: 12px;
+          }
+
+          .play-button:hover { background: #8965ed; }
+
+          .empty {
+            color: #828ba0;
+            padding: 35px 0;
+            font-size: 13px;
+          }
+
+          .player {
+            position: fixed;
+            inset: 0;
+            z-index: 10;
+            background: #090b12;
+            display: none;
+            flex-direction: column;
+          }
+
+          .player.show { display: flex; }
+
+          .player-header {
+            height: 57px;
+            min-height: 57px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 17px;
+            background: #121624;
+            border-bottom: 1px solid #30374a;
+          }
+
+          .player iframe {
+            flex: 1;
+            width: 100%;
+            min-height: 0;
+            border: 0;
+            background: #05070c;
+          }
+
+          @media(max-width: 650px) {
+            .sidebar {
+              width: 65px;
+              min-width: 65px;
+              padding: 17px 6px;
             }
 
-            main {
-              padding: 12px;
+            .brand {
+              font-size: 17px;
+              padding: 5px 4px 25px;
             }
 
-            h1 {
-              font-size: 20px;
+            .brand span,
+            .nav-label,
+            .sidebar-bottom { display: none; }
+
+            .nav-button {
+              text-align: center;
+              padding: 12px 3px;
+              font-size: 11px;
             }
 
-            .controls {
-              width: 100%;
+            .content { padding: 15px 10px; }
+
+            .games {
+              grid-template-columns: repeat(2, minmax(0, 1fr));
+              gap: 10px;
             }
 
-            select {
-              flex: 1;
-              min-width: 0;
-            }
+            .game-art { height: 95px; }
+            .game-info { padding: 10px; }
           }
         ]]>
         </style>
       </head>
 
       <body>
+        <div class="app">
 
-        <header>
-          <div class="logo">GAME<span>HUB</span></div>
-          <button id="fullscreen" type="button">
-            ⛶ Fullscreen
-          </button>
-        </header>
+          <aside class="sidebar">
+            <div class="brand">A<span>RCADE</span></div>
 
-        <main>
+            <div class="nav-label">LIBRARY</div>
 
-          <section class="intro">
-            <div>
-              <h1>Gaming Portal</h1>
-              <p class="subtitle">
-                Your games. Your world. One destination.
-              </p>
-            </div>
+            <button class="nav-button active" data-category="All">🏠 Home</button>
+            <button class="nav-button" data-category="Arcade">🕹 Arcade</button>
+            <button class="nav-button" data-category="Puzzle">🧩 Puzzle</button>
+            <button class="nav-button" data-category="Racing">🏎 Racing</button>
+            <button class="nav-button" data-category="Adventure">⚔ Adventure</button>
 
-            <div class="controls">
-              <select id="games">
-                <option value="">Select a game</option>
-              </select>
+            <div class="sidebar-bottom">ARCADE PORTAL<br />Version 1.0</div>
+          </aside>
 
-              <button id="play" type="button">Play</button>
-            </div>
-          </section>
+          <main class="main">
+            <header class="topbar">
+              <input class="search" id="search" type="search" placeholder="Search games..." />
+              <button class="action" id="homeButton">Home</button>
+            </header>
 
-          <section class="viewer" id="viewer">
-
-            <div class="viewer-top">
-              <span id="gameTitle">No game selected</span>
-              <span id="status">● READY</span>
-            </div>
-
-            <div class="frame-wrap">
-
-              <div class="placeholder" id="placeholder">
+            <section class="content">
+              <div class="heading">
                 <div>
-                  <div style="font-size:48px;">🎮</div>
-                  <p>Select a game to begin playing.</p>
+                  <h1 id="heading">Discover Games</h1>
+                  <p class="muted">Your favorite games, all in one place.</p>
                 </div>
+                <span class="count" id="count">0 GAMES</span>
               </div>
 
-              <iframe
-                id="gameFrame"
-                src="about:blank"
-                title="Game window"
-                allow="fullscreen; autoplay; gamepad"
-                allowfullscreen="allowfullscreen">
-              </iframe>
+              <div class="games" id="games"></div>
+              <div class="empty" id="empty" style="display:none;">No games found.</div>
+            </section>
+          </main>
+        </div>
 
+        <section class="player" id="player">
+          <div class="player-header">
+            <span id="playerTitle">Game Player</span>
+            <div>
+              <button class="action" id="fullscreen">⛶ Fullscreen</button>
+              <button class="action" id="close">✕ Close</button>
             </div>
+          </div>
 
-          </section>
-
-          <footer>
-            GAMEHUB © 2026 | Gaming Portal
-          </footer>
-
-        </main>
+          <iframe id="gameFrame" title="Game player"
+            src="about:blank"
+            allow="fullscreen; autoplay; gamepad"
+            allowfullscreen="allowfullscreen">
+          </iframe>
+        </section>
 
         <script type="text/javascript">
         <![CDATA[
-
-          // EDIT YOUR GAME URLS HERE
-
-          const games = [
+          const gameLibrary = [
             {
-              name: "Arcade Game",
+              name: "Arcade Example",
+              category: "Arcade",
+              icon: "🕹️",
               url: "https://example.com/game1/"
             },
             {
-              name: "Puzzle Game",
+              name: "Puzzle Example",
+              category: "Puzzle",
+              icon: "🧩",
               url: "https://example.com/game2/"
             },
             {
-              name: "Racing Game",
+              name: "Racing Example",
+              category: "Racing",
+              icon: "🏎️",
               url: "https://example.com/game3/"
             },
             {
-              name: "Adventure Game",
+              name: "Adventure Example",
+              category: "Adventure",
+              icon: "⚔️",
               url: "https://example.com/game4/"
             }
           ];
 
-          const selector = document.getElementById("games");
-          const frame = document.getElementById("gameFrame");
-          const title = document.getElementById("gameTitle");
-          const status = document.getElementById("status");
-          const placeholder = document.getElementById("placeholder");
-          const viewer = document.getElementById("viewer");
+          let currentCategory = "All";
+          let currentSearch = "";
 
-          games.forEach(function(game, index) {
-            const option = document.createElement("option");
-            option.value = String(index);
-            option.textContent = game.name;
-            selector.appendChild(option);
-          });
+          const grid = document.getElementById("games");
+          const search = document.getElementById("search");
+          const player = document.getElementById("player");
+          const gameFrame = document.getElementById("gameFrame");
 
-          function loadGame() {
-            if (selector.value === "") return;
+          function renderGames() {
+            grid.replaceChildren();
 
-            const index = Number(selector.value);
+            const filtered = gameLibrary.filter(function(game) {
+              return (
+                (currentCategory === "All" || game.category === currentCategory) &&
+                (game.name.toLowerCase().includes(currentSearch.toLowerCase()) ||
+                 game.category.toLowerCase().includes(currentSearch.toLowerCase()))
+              );
+            });
 
-            if (!Number.isInteger(index) ||
-                index < 0 || index >= games.length) return;
+            document.getElementById("heading").textContent =
+              currentCategory === "All" ? "Discover Games" : currentCategory + " Games";
 
-            const game = games[index];
+            document.getElementById("count").textContent =
+              filtered.length + " GAMES";
 
+            document.getElementById("empty").style.display =
+              filtered.length ? "none" : "block";
+
+            filtered.forEach(function(game) {
+              const card = document.createElement("article");
+              card.className = "game-card";
+
+              const art = document.createElement("div");
+              art.className = "game-art";
+              art.textContent = game.icon;
+
+              const info = document.createElement("div");
+              info.className = "game-info";
+
+              const name = document.createElement("div");
+              name.className = "game-title";
+              name.textContent = game.name;
+
+              const category = document.createElement("div");
+              category.className = "game-category";
+              category.textContent = game.category;
+
+              const play = document.createElement("button");
+              play.className = "play-button";
+              play.textContent = "PLAY NOW";
+              play.addEventListener("click", function() {
+                openGame(game);
+              });
+
+              info.appendChild(name);
+              info.appendChild(category);
+              info.appendChild(play);
+
+              card.appendChild(art);
+              card.appendChild(info);
+              grid.appendChild(card);
+            });
+          }
+
+          function openGame(game) {
             let url;
 
             try {
               url = new URL(game.url);
             } catch (error) {
-              status.textContent = "● INVALID URL";
+              alert("Invalid game URL.");
               return;
             }
 
-            if (url.protocol !== "https:" &&
-                url.protocol !== "http:") {
-              status.textContent = "● INVALID URL";
+            if (url.protocol !== "https:" && url.protocol !== "http:") {
+              alert("Only HTTP and HTTPS URLs are supported.");
               return;
             }
 
-            title.textContent = game.name;
-            status.textContent = "● LOADING";
-            placeholder.style.display = "none";
-
-            frame.src = url.href;
+            document.getElementById("playerTitle").textContent = game.name;
+            player.classList.add("show");
+            gameFrame.src = url.href;
           }
 
-          document.getElementById("play")
-            .addEventListener("click", loadGame);
+          document.querySelectorAll(".nav-button").forEach(function(button) {
+            button.addEventListener("click", function() {
+              document.querySelectorAll(".nav-button").forEach(function(item) {
+                item.classList.remove("active");
+              });
 
-          selector.addEventListener("change", loadGame);
+              button.classList.add("active");
+              currentCategory = button.getAttribute("data-category");
+              renderGames();
+            });
+          });
 
-          frame.addEventListener("load", function() {
-            if (frame.src !== "about:blank") {
-              status.textContent = "● LOADED";
+          search.addEventListener("input", function() {
+            currentSearch = search.value;
+            renderGames();
+          });
+
+          document.getElementById("homeButton").addEventListener("click", function() {
+            currentCategory = "All";
+            currentSearch = "";
+            search.value = "";
+
+            document.querySelectorAll(".nav-button").forEach(function(button) {
+              button.classList.toggle(
+                "active",
+                button.getAttribute("data-category") === "All"
+              );
+            });
+
+            renderGames();
+          });
+
+          document.getElementById("close").addEventListener("click", function() {
+            if (document.fullscreenElement) {
+              document.exitFullscreen();
+            }
+
+            player.classList.remove("show");
+            gameFrame.src = "about:blank";
+          });
+
+          document.getElementById("fullscreen").addEventListener("click", async function() {
+            try {
+              if (!document.fullscreenElement) {
+                await player.requestFullscreen();
+              } else {
+                await document.exitFullscreen();
+              }
+            } catch (error) {
+              console.error(error);
             }
           });
 
-          document.getElementById("fullscreen")
-            .addEventListener("click", async function() {
-              try {
-                if (!document.fullscreenElement) {
-                  await viewer.requestFullscreen();
-                } else {
-                  await document.exitFullscreen();
-                }
-              } catch (error) {
-                console.error(error);
-              }
-            });
-
-          document.addEventListener("fullscreenchange", function() {
-            document.getElementById("fullscreen").textContent =
-              document.fullscreenElement
-                ? "✕ Exit Fullscreen"
-                : "⛶ Fullscreen";
-          });
-
+          renderGames();
         ]]>
         </script>
 
